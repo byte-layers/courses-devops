@@ -1,0 +1,996 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "devops-transformation",
+ "title": "Mener une transformation DevOps",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "dev"
+  },
+  {
+   "tone": "b",
+   "label": "ops, débit"
+  },
+  {
+   "tone": "g",
+   "label": "qualité"
+  },
+  {
+   "tone": "r",
+   "label": "non-qualité"
+  },
+  {
+   "tone": "i",
+   "label": "sécurité"
+  }
+ ],
+ "entities": [
+  {
+   "id": "p-zone",
+   "kind": "zone",
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    17,
+    9.5
+   ],
+   "label": "objectif commun : le service rendu"
+  },
+  {
+   "id": "p-dev",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "développement"
+  },
+  {
+   "id": "p-test",
+   "kind": "node",
+   "at": [
+    -4,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "tests"
+  },
+  {
+   "id": "p-ops",
+   "kind": "node",
+   "at": [
+    4,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "exploitation"
+  },
+  {
+   "id": "p-sec",
+   "kind": "node",
+   "at": [
+    12,
+    0
+   ],
+   "tone": "i",
+   "size": [
+    6,
+    2.6,
+    1
+   ],
+   "title": "sécurité"
+  },
+  {
+   "id": "c-q",
+   "kind": "layer",
+   "at": [
+    -8.5,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    9,
+    1
+   ],
+   "title": "coût de la qualité",
+   "sub": "payé avant"
+  },
+  {
+   "id": "c-q1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.6
+   ],
+   "tone": "g",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "c-q",
+   "title": "prévention",
+   "sub": "former, automatiser les tests, relire"
+  },
+  {
+   "id": "c-q2",
+   "kind": "node",
+   "at": [
+    0,
+    2.6
+   ],
+   "tone": "g",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "c-q",
+   "title": "détection",
+   "sub": "les contrôles du pipeline"
+  },
+  {
+   "id": "c-n",
+   "kind": "layer",
+   "at": [
+    8.5,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    9,
+    1
+   ],
+   "title": "coût de la non-qualité",
+   "sub": "payé après"
+  },
+  {
+   "id": "c-n1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.6
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "c-n",
+   "title": "défauts internes",
+   "sub": "bugs trouvés avant la production, reprises"
+  },
+  {
+   "id": "c-n2",
+   "kind": "node",
+   "at": [
+    0,
+    2.6
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "c-n",
+   "title": "défauts externes",
+   "sub": "incidents, clients perdus, pénalités"
+  },
+  {
+   "id": "g-1",
+   "kind": "node",
+   "at": [
+    -12.8,
+    6.2
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "title": "risque",
+   "detail": "Moins **dépendre d'une seule personne** : le savoir est écrit et automatisé."
+  },
+  {
+   "id": "g-2",
+   "kind": "node",
+   "at": [
+    -6.4,
+    6.2
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "title": "accueil",
+   "detail": "Un nouveau prend la main plus vite : le **turnover** coûte moins cher."
+  },
+  {
+   "id": "g-3",
+   "kind": "node",
+   "at": [
+    0,
+    6.2
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "title": "sécurité",
+   "detail": "Des processus **tracés** : on sait qui a changé quoi, et quand."
+  },
+  {
+   "id": "g-4",
+   "kind": "node",
+   "at": [
+    6.4,
+    6.2
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "title": "partage",
+   "detail": "Le savoir circule, et le passage à l'exploitation (le *run*) se prépare."
+  },
+  {
+   "id": "g-5",
+   "kind": "node",
+   "at": [
+    12.8,
+    6.2
+   ],
+   "tone": "y",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "title": "maintenance",
+   "detail": "Moins de **bugs par version**, donc moins de support."
+  },
+  {
+   "id": "f-1",
+   "kind": "node",
+   "at": [
+    -11.4,
+    4.5
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "1. évaluer l'existant",
+   "detail": "Mesurer où l'on en est : comment on livre, combien de temps cela prend, ce qui casse."
+  },
+  {
+   "id": "f-2",
+   "kind": "node",
+   "at": [
+    -3.8,
+    1.5
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "2. premiers automatismes",
+   "detail": "Automatiser d'abord ce qui rapporte vite : les tests des parcours qui comptent, une livraison répétable."
+  },
+  {
+   "id": "f-3",
+   "kind": "node",
+   "at": [
+    3.8,
+    -1.5
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "3. élargir le périmètre",
+   "detail": "Plus d'applications, plus d'équipes, et des itérations plus nombreuses."
+  },
+  {
+   "id": "f-4",
+   "kind": "node",
+   "at": [
+    11.4,
+    -4.5
+   ],
+   "tone": "v",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "4. améliorer en continu",
+   "detail": "Chaque itération est mesurée, et la suivante corrige ce que la mesure a montré."
+  },
+  {
+   "id": "r-team",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "title": "l'équipe"
+  },
+  {
+   "id": "r-1",
+   "kind": "node",
+   "at": [
+    -9.5,
+    -4.5
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "point hebdomadaire",
+   "sub": "où en est-on ?"
+  },
+  {
+   "id": "r-2",
+   "kind": "node",
+   "at": [
+    9.5,
+    -4.5
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "revue mensuelle",
+   "sub": "les mesures, les décisions"
+  },
+  {
+   "id": "r-3",
+   "kind": "node",
+   "at": [
+    -9.5,
+    4.5
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "formation",
+   "sub": "les nouvelles pratiques"
+  },
+  {
+   "id": "r-4",
+   "kind": "node",
+   "at": [
+    9.5,
+    4.5
+   ],
+   "tone": "g",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "retour d'expérience",
+   "sub": "après un incident, sans coupable"
+  },
+  {
+   "id": "d-t",
+   "kind": "layer",
+   "at": [
+    -8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    13,
+    1
+   ],
+   "title": "débit",
+   "sub": "livre-t-on vite ?"
+  },
+  {
+   "id": "d-t1",
+   "kind": "node",
+   "at": [
+    0,
+    -1.8
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "fréquence de déploiement"
+  },
+  {
+   "id": "d-t2",
+   "kind": "node",
+   "at": [
+    0,
+    1.2
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "délai de changement"
+  },
+  {
+   "id": "d-t3",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "rétablissement après échec"
+  },
+  {
+   "id": "d-i",
+   "kind": "layer",
+   "at": [
+    8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    13,
+    1
+   ],
+   "title": "instabilité",
+   "sub": "livre-t-on sans casser ?"
+  },
+  {
+   "id": "d-i1",
+   "kind": "node",
+   "at": [
+    0,
+    -1.8
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-i",
+   "title": "taux d'échec des changements"
+  },
+  {
+   "id": "d-i2",
+   "kind": "node",
+   "at": [
+    0,
+    1.2
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-i",
+   "title": "taux de retravail"
+  }
+ ],
+ "steps": [
+  {
+   "id": "pilotage",
+   "label": "Piloter",
+   "title": "Du passage de relais au travail commun",
+   "body": [
+    "Changer la façon de travailler de plusieurs équipes, cela se prépare."
+   ],
+   "show": [
+    "p-dev",
+    "p-test",
+    "p-ops",
+    "p-sec"
+   ],
+   "links": [
+    {
+     "from": "p-dev",
+     "to": "p-test",
+     "label": "ticket"
+    },
+    {
+     "from": "p-test",
+     "to": "p-ops",
+     "label": "ticket"
+    },
+    {
+     "from": "p-ops",
+     "to": "p-sec",
+     "label": "ticket"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "p-test",
+       "tone": "y"
+      }
+     ],
+     "say": "Avant : chaque équipe **passe le relais** à la suivante, par un ticket, et attend."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "p-dev",
+       "to": "p-test"
+      },
+      {
+       "from": "p-test",
+       "to": "p-ops"
+      },
+      {
+       "from": "p-ops",
+       "to": "p-sec"
+      }
+     ],
+     "show": [
+      "p-zone"
+     ],
+     "set": [
+      {
+       "id": "p-dev",
+       "at": [
+        -3.4,
+        -1.9
+       ]
+      },
+      {
+       "id": "p-ops",
+       "at": [
+        3.4,
+        -1.9
+       ]
+      },
+      {
+       "id": "p-test",
+       "at": [
+        -3.4,
+        1.9
+       ],
+       "tone": "g"
+      },
+      {
+       "id": "p-sec",
+       "at": [
+        3.4,
+        1.9
+       ]
+      }
+     ],
+     "say": "La transformation rapproche les équipes autour d'un **objectif commun**.",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "p-dev",
+       "to": "p-ops"
+      },
+      {
+       "from": "p-test",
+       "to": "p-sec"
+      }
+     ],
+     "say": "Personne ne change seul : il faut un **plan**, des étapes et des mesures."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "couts",
+   "label": "Les coûts",
+   "title": "Payer avant, ou payer plus après",
+   "body": [
+    "La qualité a un coût ; son absence aussi."
+   ],
+   "show": [
+    "c-n",
+    "c-n1",
+    "c-n2"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-n2",
+       "tone": "y"
+      }
+     ],
+     "say": "Sans effort de qualité, on paie **après** : défauts à reprendre, incidents chez les clients."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-q",
+      "c-q1",
+      "c-q2"
+     ],
+     "set": [
+      {
+       "id": "c-n2",
+       "tone": "r"
+      }
+     ],
+     "say": "Investir **avant** : prévenir et détecter tôt, avec les tests et le pipeline."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-n1",
+       "dim": true
+      },
+      {
+       "id": "c-n2",
+       "dim": true
+      }
+     ],
+     "say": "Les défauts coûtent moins quand ils sont trouvés tôt : la non-qualité **recule**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "g-1",
+      "g-2",
+      "g-3",
+      "g-4",
+      "g-5"
+     ],
+     "say": "Ce qu'une transformation peut **chiffrer**, poste par poste."
+    },
+    {
+     "do": "wait",
+     "ms": 3200
+    }
+   ]
+  },
+  {
+   "id": "phases",
+   "label": "Les phases",
+   "title": "Une transformation par paliers",
+   "body": [
+    "On monte une marche à la fois."
+   ],
+   "show": [
+    "f-1"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-1",
+       "tone": "y"
+      }
+     ],
+     "say": "D'abord, **évaluer l'existant** : comment livre-t-on aujourd'hui ?"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f-2"
+     ],
+     "link": [
+      {
+       "from": "f-1",
+       "to": "f-2"
+      }
+     ],
+     "set": [
+      {
+       "id": "f-1",
+       "tone": "v"
+      }
+     ],
+     "say": "Puis les **premiers automatismes**, là où ils rapportent vite."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f-3"
+     ],
+     "link": [
+      {
+       "from": "f-2",
+       "to": "f-3"
+      }
+     ],
+     "say": "On **élargit** : plus d'applications, plus d'équipes, plus d'itérations."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f-4"
+     ],
+     "link": [
+      {
+       "from": "f-3",
+       "to": "f-4"
+      }
+     ],
+     "say": "Enfin, on **améliore en continu** : chaque itération corrige la précédente."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-4",
+       "tone": "y"
+      }
+     ],
+     "say": "Ce n'est jamais fini : le dernier palier est une **boucle**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "rituels",
+   "label": "Les rituels",
+   "title": "Des rendez-vous qui font durer le changement",
+   "body": [
+    "Une pratique tient quand elle a ses rendez-vous."
+   ],
+   "show": [
+    "r-team"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "r-1"
+     ],
+     "link": [
+      {
+       "from": "r-1",
+       "to": "r-team"
+      }
+     ],
+     "say": "Un **point hebdomadaire** pour suivre l'avancement."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "r-2"
+     ],
+     "link": [
+      {
+       "from": "r-2",
+       "to": "r-team"
+      }
+     ],
+     "say": "Une **revue mensuelle** pour regarder les mesures et décider."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "r-3"
+     ],
+     "link": [
+      {
+       "from": "r-3",
+       "to": "r-team"
+      }
+     ],
+     "say": "De la **formation**, pour que chacun maîtrise les nouvelles pratiques."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "r-4"
+     ],
+     "link": [
+      {
+       "from": "r-4",
+       "to": "r-team"
+      }
+     ],
+     "say": "Un **retour d'expérience** après chaque incident : on cherche la cause, pas un coupable."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "dora",
+   "label": "Mesurer",
+   "title": "Cinq indicateurs pour suivre la livraison",
+   "body": [
+    "Le programme de recherche DORA propose cinq mesures."
+   ],
+   "show": [
+    "d-t",
+    "d-t1",
+    "d-t2",
+    "d-t3",
+    "d-i",
+    "d-i1",
+    "d-i2"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t",
+       "tone": "y"
+      }
+     ],
+     "say": "Trois indicateurs de **débit** : livre-t-on souvent, vite, et se rétablit-on vite ?"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t",
+       "tone": "n"
+      },
+      {
+       "id": "d-i",
+       "tone": "y"
+      }
+     ],
+     "say": "Deux d'**instabilité** : combien de livraisons cassent, ou obligent à reprendre ?"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-i",
+       "tone": "n"
+      }
+     ],
+     "say": "On les suit **ensemble**, dans le temps : aller vite sans casser."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

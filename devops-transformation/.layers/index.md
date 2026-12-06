@@ -6,7 +6,7 @@ tags:
   - devops
 difficulty: beginner
 duration: 12
-requires: "0.4.0"
+requires: "0.8.0"
 contract:
   goal: "Expliquer pourquoi DevOps se pilote comme une transformation : ce qu'elle coûte et rapporte, ses étapes, ses rituels, et comment on la mesure."
   level: discovery
@@ -17,3 +17,144 @@ contract:
   validated_by: boris
   validated_on: 2026-12-07
 ---
+
+Adopter DevOps change les habitudes de plusieurs équipes à la fois : cela ne se décrète pas, cela se **pilote**. Ce bit montre ce qu'une transformation DevOps coûte et rapporte, par quelles étapes elle passe, quels rendez-vous la font durer, et comment on la mesure.
+
+**Pour qui** : toute personne qui participe à une transformation ou la décide, technicienne ou non. Elle sait ce qu'est DevOps, ce qu'explique [DevOps : une culture avant des outils](https://byte-layers.com/fr/bits/devops-culture).
+
+> 📅 **Sources vérifiées le 7 décembre 2026** : dora.dev, framework.scaledagile.com, devops.games.
+
+# Mener une transformation DevOps
+
+## 1 - Pourquoi une transformation se pilote
+
+Dans beaucoup d'entreprises, le travail passe d'équipe en équipe comme un relais : un ticket, une attente, un autre ticket.
+
+```scene
+lesson: assets/devops-transformation.scene.json
+step: pilotage
+```
+
+Rapprocher ces équipes autour d'un **objectif commun** touche à leur organisation, à leurs outils et à leurs habitudes. Personne ne le fait seul, ni en une semaine. C'est pourquoi on parle de **transformation** : un changement qu'on prépare, qu'on découpe en étapes et qu'on mesure, comme un projet.
+
+## 2 - Coût de la qualité, coût de la non-qualité
+
+Une transformation se justifie par des chiffres. Deux coûts s'opposent : le **coût de la qualité**, payé avant (former, automatiser les tests, contrôler), et le **coût de la non-qualité**, payé après (reprises, incidents, clients perdus).
+
+```scene
+lesson: assets/devops-transformation.scene.json
+step: couts
+```
+
+Un défaut trouvé tôt coûte moins cher qu'un défaut trouvé en production. Pour convaincre, on chiffre des situations concrètes : la **dépendance à une seule personne**, le temps d'accueil d'un nouveau, la **traçabilité** des changements, le partage du savoir avant le passage en exploitation, le nombre de bugs par version.
+
+## 3 - Les phases d'une transformation
+
+Une transformation avance par **paliers**, chacun posé sur le précédent.
+
+```scene
+lesson: assets/devops-transformation.scene.json
+step: phases
+```
+
+On commence par **évaluer l'existant** : comment livre-t-on, en combien de temps, qu'est-ce qui casse ? Puis viennent les **premiers automatismes**, là où ils rapportent vite. On élargit ensuite le périmètre, avec des itérations plus nombreuses. Le dernier palier ne se termine pas : on **améliore en continu**, chaque itération corrigeant ce que la précédente a montré.
+
+## 4 - Les tests, le filet de la transformation
+
+Changer une application qui n'a pas de tests fait peur : rien ne dit qu'on n'a rien cassé. Deux sortes de tests aident. Un **test de bout en bout** (*end-to-end*, E2E) joue un parcours complet comme un utilisateur, sans connaître le code. Un **test unitaire** vérifie une petite partie du code isolément ; il s'écrit plus difficilement après coup.
+
+Les tests rendent la **dette technique** abordable : on modifie le code ancien sous leur protection, à l'occasion d'un changement ou par petite part régulière. Plus loin, le **TDD** (*test-driven development*) écrit le test avant le code, et le **BDD** (*behaviour-driven development*) part d'un scénario décrit avec le métier. Quel test écririez-vous en premier ?
+
+```quiz
+title: "Par quoi commencer ?"
+tracksProgress: false
+showNotice: false
+place: stage
+questions:
+  - prompt: "Une application de dix ans n'a aucun test. Par quoi commencer ?"
+    answers:
+      - "Des tests unitaires sur chaque fonction, avant tout changement"
+      - "Des tests de bout en bout sur les parcours qui comptent le plus"
+      - "Attendre une réécriture complète"
+    correct: 2
+    explanation: "Sans existant, les tests de bout en bout couvrent vite ce qui compte pour les clients, sans connaître le code. Les tests unitaires viennent ensuite, au fil des changements."
+  - prompt: "Vous devez modifier une partie du code ancien et fragile. Que faire d'abord ?"
+    answers:
+      - "Modifier vite, puis tester à la main"
+      - "Poser des tests sur le comportement actuel, puis modifier"
+    correct: 2
+    explanation: "Les tests posés avant décrivent ce qui marche aujourd'hui : ils signalent tout de suite ce que la modification casse."
+  - prompt: "Écrire le test avant le code, c'est…"
+    answers:
+      - "Le TDD"
+      - "Le BDD"
+      - "Un test de bout en bout"
+    correct: 1
+    explanation: "Le TDD (test-driven development) écrit d'abord un test qui échoue, puis le code qui le fait passer. Le BDD part d'un scénario rédigé avec le métier."
+```
+
+## 5 - Les rituels qui font durer le changement
+
+Une nouvelle pratique s'oublie vite si rien ne la rappelle. Les **rituels** sont des rendez-vous réguliers qui la font vivre.
+
+```scene
+lesson: assets/devops-transformation.scene.json
+step: rituels
+```
+
+Un point hebdomadaire suit l'avancement, une revue mensuelle regarde les mesures et décide. La **formation** donne à chacun les nouvelles pratiques, et le **retour d'expérience** après un incident cherche la cause, sans coupable. S'ils n'existent pas encore, ces rituels se posent dès le premier palier.
+
+## 6 - S'appuyer sur un cadre ou sur un jeu
+
+Des cadres existent pour organiser le changement. **SAFe** (*Scaled Agile Framework*) applique les pratiques Lean et agiles à l'échelle d'une grande organisation, avec plusieurs équipes coordonnées. Il est lourd pour une petite structure.
+
+Pour faire vivre une transformation sans risque, il existe aussi des **jeux sérieux** (*serious games*) : DevOps Dream, sur devops.games, met un dirigeant aux commandes d'une organisation qui doit livrer mieux. Lequel choisiriez-vous ?
+
+```quiz
+title: "Quel appui choisir ?"
+tracksProgress: false
+showNotice: false
+place: stage
+questions:
+  - prompt: "Une PME de quinze personnes, une seule équipe produit, veut adopter DevOps. SAFe est-il le bon point de départ ?"
+    answers:
+      - "Oui, c'est le cadre de référence"
+      - "Non, il vise la coordination de nombreuses équipes"
+    correct: 2
+    explanation: "SAFe sert à coordonner beaucoup d'équipes dans une grande organisation. Une PME commence par les paliers et les rituels, sans ce cadre."
+  - prompt: "Un comité de direction doute de l'intérêt d'une transformation. Que lui proposer en premier ?"
+    answers:
+      - "Acheter un outil de pipeline"
+      - "Un jeu sérieux, pour vivre les effets d'une transformation"
+      - "Recruter une équipe plateforme"
+    correct: 2
+    explanation: "Un jeu sérieux fait vivre les choix et leurs conséquences en quelques heures, sans risque. Les outils et l'organisation viennent après la décision."
+```
+
+## 7 - Mesurer la transformation
+
+Une transformation se pilote avec des mesures. La référence est **DORA**, un programme de recherche mené aujourd'hui par Google Cloud, qui suit la performance de la livraison logicielle depuis 2014.
+
+```scene
+lesson: assets/devops-transformation.scene.json
+step: dora
+```
+
+DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai de changement**, le **temps de rétablissement après un déploiement raté**, le **taux d'échec des changements** et le **taux de retravail**. Ce qu'ils mesurent et comment les lire est expliqué dans [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
+
+## Récap
+
+- DevOps change les habitudes de plusieurs équipes : il se **pilote** comme une transformation.
+- On compare le **coût de la qualité**, payé avant, au **coût de la non-qualité**, payé après, et on chiffre des situations concrètes.
+- La transformation avance par **paliers** : évaluer, automatiser ce qui rapporte, élargir, améliorer en continu.
+- Les **tests** sont le filet : de bout en bout d'abord sur l'existant, unitaires ensuite.
+- Les **rituels** font durer le changement ; un cadre comme SAFe ou un jeu sérieux peuvent aider.
+- On mesure avec les indicateurs **DORA**.
+
+La suite : [Forges et outils de CI/CD : se repérer et choisir](https://byte-layers.com/fr/bits/ci-cd-tools-landscape).
+
+> 📖 [DORA, les indicateurs de livraison](https://dora.dev/guides/dora-metrics/) · [SAFe](https://framework.scaledagile.com/) · [DevOps Dream, jeu sérieux](https://devops.games/) · [Livre blanc Culture DevOps, vol. 3 : la qualité, OCTO](https://publication.octo.com/fr/telechargement-livre-blanc-culture-devops-vol-3)
+
+```ack
+J'ai compris
+```
