@@ -21,7 +21,7 @@ contract:
 
 Une équipe veut lancer les tests de son application à chaque changement. Elle découvre des dizaines d'outils aux noms proches : GitLab, GitHub Actions, Jenkins, CircleCI… Ce bit range ces outils par famille, montre un même pipeline écrit pour deux d'entre eux, et donne les critères pour choisir une association qui tient.
 
-**Pour qui** : toute personne qui participe au choix des outils, technicienne ou non. Elle sait ce qu'est un pipeline, ce qu'explique [Pourquoi la CI/CD](https://byte-layers.com/fr/bits/ci-cd-why).
+**Pour qui** : toute personne qui participe au choix des outils, technicienne ou non. Elle sait ce qu'est un pipeline, ce qu'explique [CI/CD : automatiser les tests et la livraison](https://byte-layers.com/fr/bits/ci-cd-why).
 
 > 📅 **Sources vérifiées le 7 décembre 2026** : docs.gitlab.com, docs.github.com, jenkins.io, docs.gitea.com, support.atlassian.com, roadmap.sh, digital.ai.
 

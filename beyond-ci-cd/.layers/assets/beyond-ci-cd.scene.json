@@ -1,0 +1,887 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "beyond-ci-cd",
+ "title": "Au-delà de la CI/CD",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "dépôt"
+  },
+  {
+   "tone": "b",
+   "label": "pipeline"
+  },
+  {
+   "tone": "r",
+   "label": "instabilité"
+  },
+  {
+   "tone": "i",
+   "label": "sécurité"
+  },
+  {
+   "tone": "g",
+   "label": "serveurs"
+  }
+ ],
+ "entities": [
+  {
+   "id": "d-t",
+   "kind": "layer",
+   "at": [
+    -8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    13,
+    1
+   ],
+   "title": "débit",
+   "sub": "livre-t-on vite ?"
+  },
+  {
+   "id": "d-t1",
+   "kind": "node",
+   "at": [
+    0,
+    -1.8
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "fréquence de déploiement",
+   "detail": "Combien de fois on déploie en production, par jour, par semaine ou par mois."
+  },
+  {
+   "id": "d-t2",
+   "kind": "node",
+   "at": [
+    0,
+    1.2
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "délai de mise en production",
+   "detail": "Le temps entre l'enregistrement d'un changement (le *commit*) et son arrivée en production."
+  },
+  {
+   "id": "d-t3",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "b",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-t",
+   "title": "temps de rétablissement",
+   "detail": "Le temps pour revenir à un service normal après un déploiement qui a cassé quelque chose."
+  },
+  {
+   "id": "d-i",
+   "kind": "layer",
+   "at": [
+    8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    13,
+    1
+   ],
+   "title": "instabilité",
+   "sub": "livre-t-on sans casser ?"
+  },
+  {
+   "id": "d-i1",
+   "kind": "node",
+   "at": [
+    0,
+    -1.8
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-i",
+   "title": "taux d'échec des changements",
+   "detail": "La part des déploiements qui demandent une correction immédiate : retour arrière, correctif urgent."
+  },
+  {
+   "id": "d-i2",
+   "kind": "node",
+   "at": [
+    0,
+    1.2
+   ],
+   "tone": "r",
+   "size": [
+    12.5,
+    2.4,
+    1
+   ],
+   "in": "d-i",
+   "title": "taux de retravail",
+   "detail": "La part des déploiements non prévus, faits pour corriger un problème visible par les utilisateurs."
+  },
+  {
+   "id": "s-code",
+   "kind": "node",
+   "at": [
+    -13,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "coder"
+  },
+  {
+   "id": "s-build",
+   "kind": "node",
+   "at": [
+    -6.5,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "construire"
+  },
+  {
+   "id": "s-test",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "tester"
+  },
+  {
+   "id": "s-dep",
+   "kind": "node",
+   "at": [
+    6.5,
+    -2
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "déployer"
+  },
+  {
+   "id": "s-prod",
+   "kind": "node",
+   "at": [
+    13,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "production"
+  },
+  {
+   "id": "s-audit",
+   "kind": "node",
+   "at": [
+    13,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "audit",
+   "sub": "à la fin",
+   "detail": "Un **audit de sécurité** juste avant la production : tout ce qu'il trouve oblige à revenir en arrière."
+  },
+  {
+   "id": "s-c1",
+   "kind": "node",
+   "at": [
+    -13,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "secrets",
+   "detail": "Un mot de passe ou une clé oubliés dans le code."
+  },
+  {
+   "id": "s-c2",
+   "kind": "node",
+   "at": [
+    -6.5,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "dépendances",
+   "detail": "Les bibliothèques utilisées ont-elles des failles connues ? (**SCA**)"
+  },
+  {
+   "id": "s-c3",
+   "kind": "node",
+   "at": [
+    0,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "analyse du code",
+   "detail": "Le code écrit contient-il des erreurs dangereuses ? (**SAST**)"
+  },
+  {
+   "id": "s-c4",
+   "kind": "node",
+   "at": [
+    6.5,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "image",
+   "detail": "Le conteneur à déployer embarque-t-il des failles ?"
+  },
+  {
+   "id": "i-file",
+   "kind": "node",
+   "at": [
+    -11.5,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3.2,
+    1
+   ],
+   "title": "main.tf",
+   "sub": "un serveur web",
+   "detail": "Un fichier qui **décrit** l'infrastructure voulue, rangé dans le dépôt Git avec le reste du code."
+  },
+  {
+   "id": "i-pipe",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    7,
+    3,
+    1
+   ],
+   "title": "pipeline",
+   "sub": "applique le fichier"
+  },
+  {
+   "id": "i-s1",
+   "kind": "node",
+   "at": [
+    11.5,
+    -3
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "serveur web 1"
+  },
+  {
+   "id": "i-s2",
+   "kind": "node",
+   "at": [
+    11.5,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "serveur web 2"
+  },
+  {
+   "id": "g-repo",
+   "kind": "node",
+   "at": [
+    -11.5,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3.2,
+    1
+   ],
+   "title": "dépôt Git",
+   "sub": "l'état voulu",
+   "detail": "Le dépôt **fait foi** : il décrit ce qui doit tourner. Tout changement passe par lui."
+  },
+  {
+   "id": "g-pipe",
+   "kind": "node",
+   "at": [
+    -1,
+    -4.5
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    2.6,
+    1
+   ],
+   "title": "pipeline"
+  },
+  {
+   "id": "g-cl",
+   "kind": "layer",
+   "at": [
+    10,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    12,
+    13,
+    1
+   ],
+   "title": "environnement",
+   "sub": "ex. un cluster Kubernetes"
+  },
+  {
+   "id": "g-app",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "g",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "g-cl",
+   "title": "application"
+  },
+  {
+   "id": "g-agent",
+   "kind": "node",
+   "at": [
+    0,
+    3.4
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.6,
+    1
+   ],
+   "in": "g-cl",
+   "title": "agent GitOps",
+   "sub": "Argo CD, Flux",
+   "detail": "Un **agent** installé dans l'environnement : il compare sans cesse ce qui tourne au dépôt, et corrige l'écart."
+  }
+ ],
+ "steps": [
+  {
+   "id": "dora",
+   "label": "DORA",
+   "title": "Cinq indicateurs de livraison",
+   "body": [
+    "DORA mesure la livraison avec deux familles d'indicateurs."
+   ],
+   "show": [
+    "d-t",
+    "d-t1",
+    "d-t2",
+    "d-t3"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t",
+       "tone": "y"
+      }
+     ],
+     "say": "Le **débit** : livre-t-on souvent, et vite ?"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t",
+       "tone": "n"
+      },
+      {
+       "id": "d-t3",
+       "tone": "y"
+      }
+     ],
+     "say": "Et quand cela casse, se **rétablit**-on vite ?"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-i",
+      "d-i1",
+      "d-i2"
+     ],
+     "set": [
+      {
+       "id": "d-t3",
+       "tone": "b"
+      }
+     ],
+     "say": "L'**instabilité** : combien de livraisons cassent, ou obligent à reprendre ?"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t",
+       "tone": "y"
+      },
+      {
+       "id": "d-i",
+       "tone": "y"
+      }
+     ],
+     "say": "Les cinq se lisent **ensemble** : aller vite sans casser."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "shift-left",
+   "label": "DevSecOps",
+   "title": "La sécurité, au plus tôt",
+   "body": [
+    "La sécurité quitte la fin du parcours pour en suivre chaque étape."
+   ],
+   "show": [
+    "s-code",
+    "s-build",
+    "s-test",
+    "s-dep",
+    "s-prod",
+    "s-audit"
+   ],
+   "links": [
+    {
+     "from": "s-code",
+     "to": "s-build"
+    },
+    {
+     "from": "s-build",
+     "to": "s-test"
+    },
+    {
+     "from": "s-test",
+     "to": "s-dep"
+    },
+    {
+     "from": "s-dep",
+     "to": "s-prod"
+    },
+    {
+     "from": "s-audit",
+     "to": "s-prod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "s-audit",
+       "tone": "y"
+      }
+     ],
+     "say": "Souvent, la sécurité vient **à la fin** : un audit juste avant la production."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "s-prod",
+       "tone": "r"
+      }
+     ],
+     "say": "Une faille trouvée là oblige à **tout reprendre** depuis le code."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "s-audit"
+     ],
+     "unlink": [
+      {
+       "from": "s-audit",
+       "to": "s-prod"
+      }
+     ],
+     "show": [
+      "s-c1",
+      "s-c2",
+      "s-c3",
+      "s-c4"
+     ],
+     "link": [
+      {
+       "from": "s-c1",
+       "to": "s-code"
+      },
+      {
+       "from": "s-c2",
+       "to": "s-build"
+      },
+      {
+       "from": "s-c3",
+       "to": "s-test"
+      },
+      {
+       "from": "s-c4",
+       "to": "s-dep"
+      }
+     ],
+     "set": [
+      {
+       "id": "s-prod",
+       "tone": "n"
+      }
+     ],
+     "say": "DevSecOps la **décale vers la gauche** : un contrôle à chaque étape du pipeline.",
+     "ms": 1000
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "s-c1",
+       "tone": "y"
+      }
+     ],
+     "say": "Un problème trouvé tôt se corrige **vite et pour pas cher**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "iac",
+   "label": "IaC",
+   "title": "L'infrastructure décrite dans un fichier",
+   "body": [
+    "Le serveur n'est plus installé à la main : il est écrit."
+   ],
+   "show": [
+    "i-file",
+    "i-pipe",
+    "i-s1"
+   ],
+   "links": [
+    {
+     "from": "i-file",
+     "to": "i-pipe"
+    },
+    {
+     "from": "i-pipe",
+     "to": "i-s1"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "i-file",
+      "i-pipe",
+      "i-s1"
+     ],
+     "label": "créer",
+     "explain": [
+      "Le fichier décrit **un serveur web** ; le pipeline le lit.",
+      "L'outil (ici Terraform) **crée** le serveur décrit."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "i-file",
+       "tone": "y",
+       "sub": "deux serveurs web"
+      }
+     ],
+     "say": "On veut deux serveurs : on **change le fichier**, pas les machines."
+    },
+    {
+     "do": "send",
+     "path": [
+      "i-file",
+      "i-pipe"
+     ],
+     "label": "changement",
+     "explain": [
+      "Le changement passe par le dépôt et le pipeline, comme du code."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "i-s2"
+     ],
+     "link": [
+      {
+       "from": "i-pipe",
+       "to": "i-s2"
+      }
+     ],
+     "set": [
+      {
+       "id": "i-file",
+       "tone": "v"
+      }
+     ],
+     "say": "L'outil ajoute le **deuxième serveur**, identique au premier."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "gitops",
+   "label": "GitOps",
+   "title": "Le dépôt fait foi : push ou pull",
+   "body": [
+    "Deux façons d'amener l'état du dépôt dans l'environnement."
+   ],
+   "show": [
+    "g-repo",
+    "g-pipe",
+    "g-cl",
+    "g-app"
+   ],
+   "links": [
+    {
+     "from": "g-repo",
+     "to": "g-pipe"
+    },
+    {
+     "from": "g-pipe",
+     "to": "g-app"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-repo",
+      "g-pipe",
+      "g-app"
+     ],
+     "label": "déployer",
+     "explain": [
+      "**Push** : un changement arrive dans le dépôt, le pipeline démarre.",
+      "Le pipeline **pousse** la nouvelle version dans l'environnement : il doit y avoir accès."
+     ]
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "g-pipe"
+     ],
+     "unlink": [
+      {
+       "from": "g-repo",
+       "to": "g-pipe"
+      },
+      {
+       "from": "g-pipe",
+       "to": "g-app"
+      }
+     ],
+     "show": [
+      "g-agent"
+     ],
+     "link": [
+      {
+       "from": "g-agent",
+       "to": "g-repo"
+      },
+      {
+       "from": "g-agent",
+       "to": "g-app"
+      }
+     ],
+     "say": "**Pull** : plus de pipeline qui entre ; un agent vit **dans** l'environnement.",
+     "ms": 900
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-agent",
+      "g-repo"
+     ],
+     "label": "lire",
+     "explain": [
+      "L'agent **tire** l'état voulu depuis le dépôt."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "g-agent",
+      "g-app"
+     ],
+     "label": "appliquer",
+     "explain": [
+      "Il l'applique à l'application."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "r",
+       "sub": "écart"
+      }
+     ],
+     "say": "Quelqu'un modifie l'application **à la main** : elle s'écarte du dépôt."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "g",
+       "sub": "conforme au dépôt"
+      }
+     ],
+     "say": "L'agent voit l'écart et **remet** l'état du dépôt."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}
