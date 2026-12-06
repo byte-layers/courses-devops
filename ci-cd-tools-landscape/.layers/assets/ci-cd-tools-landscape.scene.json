@@ -1,0 +1,865 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "ci-cd-tools-landscape",
+ "title": "Forges et outils de CI/CD",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "forge"
+  },
+  {
+   "tone": "b",
+   "label": "CI/CD"
+  },
+  {
+   "tone": "g",
+   "label": "autre famille"
+  }
+ ],
+ "entities": [
+  {
+   "id": "e-1",
+   "kind": "node",
+   "at": [
+    -11.2,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    4,
+    1
+   ],
+   "title": "des scripts",
+   "sub": "lancés à la main",
+   "detail": "Un **script** enchaîne des commandes. Quelqu'un doit penser à le lancer, sur sa machine."
+  },
+  {
+   "id": "e-2",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    4,
+    1
+   ],
+   "title": "un serveur d'automatisation",
+   "sub": "tâches planifiées ou déclenchées",
+   "detail": "Un **serveur d'automatisation** lance les scripts pour vous : à heure fixe (une tâche **cron**) ou après un `git push`. Jenkins en est un des premiers."
+  },
+  {
+   "id": "e-3",
+   "kind": "node",
+   "at": [
+    11.2,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    4,
+    1
+   ],
+   "title": "un serveur CI/CD",
+   "sub": "des pipelines décrits dans le dépôt",
+   "detail": "Un **serveur CI/CD** exécute des **pipelines** décrits dans un fichier du dépôt, déclenchés par un événement (un *hook*) ou planifiés."
+  },
+  {
+   "id": "j-scm",
+   "kind": "node",
+   "at": [
+    -10.6,
+    -4.4
+   ],
+   "tone": "v",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "gestion de sources",
+   "sub": "GitLab, GitHub, Gitea"
+  },
+  {
+   "id": "j-ci",
+   "kind": "node",
+   "at": [
+    0,
+    -4.4
+   ],
+   "tone": "b",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "CI/CD",
+   "sub": "GitLab CI, Actions, Jenkins"
+  },
+  {
+   "id": "j-art",
+   "kind": "node",
+   "at": [
+    10.6,
+    -4.4
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "artefacts",
+   "sub": "Nexus, Artifactory",
+   "detail": "Un **gestionnaire d'artefacts** range les versions produites (paquets, archives, images) pour qu'on puisse les retrouver et les installer."
+  },
+  {
+   "id": "j-ctr",
+   "kind": "node",
+   "at": [
+    -10.6,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "conteneurs",
+   "sub": "Docker, Kubernetes"
+  },
+  {
+   "id": "j-test",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "tests et qualité",
+   "sub": "Playwright, SonarQube"
+  },
+  {
+   "id": "j-iac",
+   "kind": "node",
+   "at": [
+    10.6,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "infrastructure as code",
+   "sub": "Terraform, Ansible"
+  },
+  {
+   "id": "j-obs",
+   "kind": "node",
+   "at": [
+    -10.6,
+    4.4
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "surveillance",
+   "sub": "Prometheus, Grafana"
+  },
+  {
+   "id": "j-sec",
+   "kind": "node",
+   "at": [
+    0,
+    4.4
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "sécurité",
+   "sub": "Trivy, gitleaks"
+  },
+  {
+   "id": "j-plan",
+   "kind": "node",
+   "at": [
+    10.6,
+    4.4
+   ],
+   "tone": "g",
+   "size": [
+    9.8,
+    3.4,
+    1
+   ],
+   "title": "planification",
+   "sub": "issues, tableaux"
+  },
+  {
+   "id": "f-forge",
+   "kind": "layer",
+   "at": [
+    -11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    16,
+    1
+   ],
+   "title": "forge avec CI intégrée",
+   "detail": "La **forge** héberge le code **et** exécute les pipelines : un seul outil, une seule connexion."
+  },
+  {
+   "id": "f-forge-0",
+   "kind": "node",
+   "at": [
+    0,
+    -4.0
+   ],
+   "tone": "v",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-forge",
+   "title": "GitLab CI/CD"
+  },
+  {
+   "id": "f-forge-1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "v",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-forge",
+   "title": "GitHub Actions"
+  },
+  {
+   "id": "f-forge-2",
+   "kind": "node",
+   "at": [
+    0,
+    3.0
+   ],
+   "tone": "v",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-forge",
+   "title": "Gitea Actions"
+  },
+  {
+   "id": "f-forge-3",
+   "kind": "node",
+   "at": [
+    0,
+    6.5
+   ],
+   "tone": "v",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-forge",
+   "title": "Bitbucket Pipelines"
+  },
+  {
+   "id": "f-spec",
+   "kind": "layer",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    16,
+    1
+   ],
+   "title": "CI spécialisée",
+   "detail": "Un outil **dédié aux pipelines**, branché sur une forge existante. Jenkins s'installe chez soi ; CircleCI et Travis CI sont des services en ligne."
+  },
+  {
+   "id": "f-spec-0",
+   "kind": "node",
+   "at": [
+    0,
+    -4.0
+   ],
+   "tone": "b",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-spec",
+   "title": "Jenkins"
+  },
+  {
+   "id": "f-spec-1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "b",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-spec",
+   "title": "CircleCI"
+  },
+  {
+   "id": "f-spec-2",
+   "kind": "node",
+   "at": [
+    0,
+    3.0
+   ],
+   "tone": "b",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-spec",
+   "title": "Travis CI"
+  },
+  {
+   "id": "f-cloud",
+   "kind": "layer",
+   "at": [
+    11,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    16,
+    1
+   ],
+   "title": "plateforme cloud",
+   "detail": "Les pipelines d'un **fournisseur de cloud**, pratiques quand l'application y est déjà hébergée."
+  },
+  {
+   "id": "f-cloud-0",
+   "kind": "node",
+   "at": [
+    0,
+    -4.0
+   ],
+   "tone": "b",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-cloud",
+   "title": "Azure Pipelines"
+  },
+  {
+   "id": "f-cloud-1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "b",
+   "size": [
+    8.2,
+    2.4,
+    1
+   ],
+   "in": "f-cloud",
+   "title": "AWS CodePipeline"
+  },
+  {
+   "id": "m-gl",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    3.4,
+    1
+   ],
+   "title": "GitLab CI/CD",
+   "sub": ".gitlab-ci.yml"
+  },
+  {
+   "id": "m-gh",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    12,
+    3.4,
+    1
+   ],
+   "title": "GitHub Actions",
+   "sub": ".github/workflows/ci.yml"
+  }
+ ],
+ "steps": [
+  {
+   "id": "epoques",
+   "label": "Trois époques",
+   "title": "Des scripts aux pipelines",
+   "body": [
+    "L'automatisation des projets s'est construite en trois temps."
+   ],
+   "show": [
+    "e-1"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-1",
+       "tone": "y"
+      }
+     ],
+     "say": "D'abord des **scripts**, qu'il faut penser à lancer."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-2"
+     ],
+     "link": [
+      {
+       "from": "e-1",
+       "to": "e-2"
+      }
+     ],
+     "set": [
+      {
+       "id": "e-1",
+       "tone": "b"
+      }
+     ],
+     "say": "Puis un **serveur d'automatisation** les lance tout seul, à heure fixe ou après un envoi de code."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-3"
+     ],
+     "link": [
+      {
+       "from": "e-2",
+       "to": "e-3"
+      }
+     ],
+     "say": "Aujourd'hui, un **serveur CI/CD** exécute des **pipelines** écrits dans le dépôt, à côté du code."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "jungle",
+   "label": "La jungle",
+   "title": "Une famille d'outils par besoin",
+   "body": [
+    "Chaque besoin de la boucle a ses outils."
+   ],
+   "show": [
+    "j-scm",
+    "j-ci",
+    "j-art",
+    "j-ctr",
+    "j-test",
+    "j-iac",
+    "j-obs",
+    "j-sec",
+    "j-plan"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "j-scm",
+       "tone": "y"
+      }
+     ],
+     "say": "Le code vit dans un outil de **gestion de sources**, la forge."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "j-scm",
+       "tone": "v"
+      },
+      {
+       "id": "j-ci",
+       "tone": "y"
+      }
+     ],
+     "say": "La **CI/CD** construit, teste et livre."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "j-ci",
+       "tone": "b"
+      },
+      {
+       "id": "j-art",
+       "tone": "y"
+      }
+     ],
+     "say": "Autour, d'autres familles : **artefacts**, conteneurs, tests, infrastructure, surveillance, sécurité."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "j-art",
+       "tone": "g"
+      }
+     ],
+     "say": "Inutile de tout connaître : on choisit **par besoin**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "familles",
+   "label": "Les familles",
+   "title": "Trois familles d'outils de CI/CD",
+   "body": [
+    "Où tournent les pipelines ? Trois réponses."
+   ],
+   "show": [
+    "f-forge",
+    "f-forge-0",
+    "f-forge-1",
+    "f-forge-2",
+    "f-forge-3"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "f-forge",
+       "tone": "y"
+      }
+     ],
+     "say": "La **forge** exécute elle-même les pipelines du code qu'elle héberge."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f-spec",
+      "f-spec-0",
+      "f-spec-1",
+      "f-spec-2"
+     ],
+     "set": [
+      {
+       "id": "f-forge",
+       "tone": "n"
+      }
+     ],
+     "say": "Une **CI spécialisée** se branche sur la forge que vous avez déjà."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "f-cloud",
+      "f-cloud-0",
+      "f-cloud-1"
+     ],
+     "say": "Les **plateformes cloud** ont leurs propres pipelines."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "pipeline-gitlab",
+   "label": "GitLab CI",
+   "title": "Un pipeline dans GitLab CI/CD",
+   "body": [
+    "Un job : installer les dépendances, puis lancer les tests, dans un conteneur Node.js."
+   ],
+   "show": [
+    "m-gl"
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": ".gitlab-ci.yml",
+     "lang": "text",
+     "lines": [
+      "test:",
+      "  image: node:24-bookworm-slim",
+      "  script:",
+      "    - npm ci",
+      "    - npm test"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gl",
+       "tone": "y"
+      }
+     ],
+     "say": "Un **job** nommé `test`."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 2
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gl",
+       "tone": "v"
+      }
+     ],
+     "say": "L'**image** du conteneur dans lequel il s'exécute."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 4
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gl",
+       "tone": "y"
+      }
+     ],
+     "say": "Les **commandes** : installer les dépendances, puis lancer les tests."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "pipeline-github",
+   "label": "GitHub Actions",
+   "title": "Le même pipeline dans GitHub Actions",
+   "body": [
+    "Le même travail, écrit pour un autre outil."
+   ],
+   "show": [
+    "m-gh"
+   ],
+   "widgets": [
+    {
+     "kind": "editor",
+     "title": ".github/workflows/ci.yml",
+     "lang": "text",
+     "lines": [
+      "on: push",
+      "jobs:",
+      "  test:",
+      "    runs-on: ubuntu-latest",
+      "    container: node:24-bookworm-slim",
+      "    steps:",
+      "      - uses: actions/checkout@v7",
+      "      - run: npm ci",
+      "      - run: npm test"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "line",
+     "n": 1
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gh",
+       "tone": "y"
+      }
+     ],
+     "say": "Le **déclencheur** est écrit : ici, chaque envoi de code."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 5
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gh",
+       "tone": "v"
+      }
+     ],
+     "say": "Le même **conteneur** Node.js."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 7
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gh",
+       "tone": "y"
+      }
+     ],
+     "say": "Une étape de plus : **récupérer le code**, que GitLab fait d'office."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "line",
+     "n": 8
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "m-gh",
+       "tone": "v"
+      }
+     ],
+     "say": "Puis les **mêmes commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

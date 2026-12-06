@@ -7,7 +7,7 @@ tags:
   - ci
 difficulty: beginner
 duration: 12
-requires: "0.4.0"
+requires: "0.8.0"
 contract:
   goal: "Situer les outils de forge et de CI/CD, et choisir une association cohérente selon l'existant, les besoins, le coût, l'infrastructure et la sécurité."
   level: discovery
@@ -18,3 +18,131 @@ contract:
   validated_by: boris
   validated_on: 2026-12-07
 ---
+
+Une équipe veut lancer les tests de son application à chaque changement. Elle découvre des dizaines d'outils aux noms proches : GitLab, GitHub Actions, Jenkins, CircleCI… Ce bit range ces outils par famille, montre un même pipeline écrit pour deux d'entre eux, et donne les critères pour choisir une association qui tient.
+
+**Pour qui** : toute personne qui participe au choix des outils, technicienne ou non. Elle sait ce qu'est un pipeline, ce qu'explique [Pourquoi la CI/CD](https://byte-layers.com/fr/bits/ci-cd-why).
+
+> 📅 **Sources vérifiées le 7 décembre 2026** : docs.gitlab.com, docs.github.com, jenkins.io, docs.gitea.com, support.atlassian.com, roadmap.sh, digital.ai.
+
+# Forges et outils de CI/CD : se repérer et choisir
+
+## 1 - Des scripts aux pipelines
+
+L'automatisation des projets ne date pas d'hier. Elle s'est construite en trois temps.
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: epoques
+```
+
+D'abord, des **scripts** : un fichier qui enchaîne des commandes, que quelqu'un doit penser à lancer. Puis un **serveur d'automatisation** lance ces scripts tout seul, à heure fixe (une tâche planifiée, dite **cron**) ou quand du code arrive ; Jenkins est l'un des premiers. Aujourd'hui, un **serveur CI/CD** exécute des **pipelines** décrits dans un fichier rangé avec le code, déclenchés par un événement ou planifiés.
+
+## 2 - Une famille d'outils par besoin
+
+Chaque étape de la boucle DevOps a ses outils, et chaque famille compte des dizaines de noms.
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: jungle
+```
+
+Le code vit dans un outil de **gestion de sources** : on l'appelle une **forge**, car elle héberge aussi les tickets et les relectures. La CI/CD construit et teste. Un **gestionnaire d'artefacts** range les versions produites, comme Nexus ou Artifactory. D'autres familles couvrent les conteneurs, les tests, l'infrastructure, la surveillance et la sécurité. Personne ne les connaît toutes : on choisit **par besoin**, et des cartes comme la *Periodic Table of DevSecOps Tools* aident à s'y retrouver.
+
+## 3 - Trois familles d'outils de CI/CD
+
+Où tournent les pipelines ? Trois réponses coexistent.
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: familles
+```
+
+Une **forge avec CI intégrée** héberge le code et exécute ses pipelines : GitLab, GitHub, Gitea ou Bitbucket. Un seul outil, une seule connexion ; Bitbucket s'associe souvent à Jira, l'outil de tickets du même éditeur. Une **CI spécialisée** se branche sur une forge existante : Jenkins s'installe chez soi, CircleCI et Travis CI sont des services en ligne. Les **plateformes cloud**, comme Azure Pipelines ou AWS CodePipeline, servent surtout quand l'application y est déjà hébergée.
+
+## 4 - Un pipeline dans GitLab CI/CD
+
+Prenons une petite application Node.js. On veut installer ses dépendances puis lancer ses tests à chaque changement.
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: pipeline-gitlab
+```
+
+Dans GitLab, le pipeline s'écrit dans un fichier `.gitlab-ci.yml` à la racine du dépôt. Il contient ici un seul **job**, une tâche nommée `test`. La ligne `image` choisit le conteneur dans lequel elle tourne, et `script` liste ses commandes. Le job s'exécute sur un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute. GitLab récupère le code pour lui, sans qu'on l'écrive.
+
+## 5 - Le même pipeline dans GitHub Actions
+
+Le même travail, écrit pour un autre outil, garde les mêmes idées sous d'autres mots.
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: pipeline-github
+```
+
+GitHub Actions lit les fichiers du dossier `.github/workflows/`. Le **déclencheur** s'écrit en tête (`on: push`), le job choisit une machine (`runs-on`) et un conteneur, puis une étape récupère le code avant les mêmes commandes. Dans Jenkins, le même pipeline s'écrit dans un `Jenkinsfile`, et il faut le plugin *Docker Pipeline* pour l'exécuter dans un conteneur :
+
+```text
+pipeline {
+  agent { docker { image 'node:24-bookworm-slim' } }
+  stages {
+    stage('test') {
+      steps {
+        sh 'npm ci'
+        sh 'npm test'
+      }
+    }
+  }
+}
+```
+
+Trois syntaxes, une même idée : un déclencheur, un environnement, des commandes.
+
+## 6 - Choisir une association cohérente
+
+Deux questions séparent les offres. La **licence** : un logiciel **libre** (FOSS, *free and open-source software*) se lit et s'installe sans payer ; une **licence commerciale** se paie, souvent avec du support. L'**hébergement** : un outil **auto-hébergé** tourne sur vos machines, vous l'entretenez ; un service **SaaS** (*software as a service*) tourne chez l'éditeur, vous vous connectez.
+
+On choisit ensuite selon l'**existant** (où vit déjà le code ?), les besoins, le coût, l'infrastructure et la sécurité (le code peut-il sortir de l'entreprise ?). Que choisiriez-vous ici ?
+
+```quiz
+title: "Quelle association ?"
+tracksProgress: false
+showNotice: false
+place: stage
+questions:
+  - prompt: "Une équipe héberge déjà son code sur GitLab.com et part de zéro pour la CI/CD. Que choisir en premier ?"
+    answers:
+      - "Installer un serveur Jenkins à côté"
+      - "Les pipelines intégrés de GitLab"
+      - "Migrer le code vers une plateforme cloud"
+    correct: 2
+    explanation: "Le code est déjà dans une forge qui sait exécuter des pipelines : un seul outil, rien à brancher ni à entretenir."
+  - prompt: "Une banque interdit que son code quitte ses serveurs. Quelle sorte d'outil retenir ?"
+    answers:
+      - "Un service SaaS"
+      - "Un outil installé sur ses propres machines"
+    correct: 2
+    explanation: "Un outil auto-hébergé tourne sur les machines de la banque : le code ne sort pas. Elle en assure l'entretien."
+  - prompt: "Une entreprise a des centaines de jobs Jenkins qui marchent. Une nouvelle équipe arrive. Que lui conseiller ?"
+    answers:
+      - "Tout réécrire dans un autre outil"
+      - "Partir de l'existant, et changer seulement si un besoin l'exige"
+    correct: 2
+    explanation: "L'existant compte : migrer coûte cher. On change d'outil pour un besoin réel, pas pour la nouveauté."
+```
+
+## Récap
+
+- L'automatisation est passée des **scripts** au **serveur d'automatisation**, puis au **serveur CI/CD** et à ses pipelines rangés avec le code.
+- Chaque besoin a sa famille d'outils : **forge**, CI/CD, **gestionnaire d'artefacts**, conteneurs, surveillance… On choisit par besoin.
+- Trois familles de CI/CD : la **forge avec CI intégrée**, la **CI spécialisée**, la **plateforme cloud**.
+- Un pipeline a partout un déclencheur, un environnement et des commandes ; un **runner** l'exécute.
+- On choisit selon la licence (**libre** ou **commerciale**), l'hébergement (**auto-hébergé** ou **SaaS**), l'existant, le coût et la sécurité.
+
+La suite : [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
+
+> 📖 [GitLab CI/CD](https://docs.gitlab.com/ci/) · [GitHub Actions](https://docs.github.com/en/actions) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Jenkins et Docker](https://www.jenkins.io/doc/book/pipeline/docker/) · [Gitea Actions](https://docs.gitea.com/usage/actions/overview) · [Bitbucket Pipelines](https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-pipelines/) · [Periodic Table of DevSecOps Tools, Digital.ai](https://digital.ai/learn/devsecops-periodic-table/) · [DevOps Roadmap, roadmap.sh](https://roadmap.sh/devops)
+
+```ack
+J'ai compris
+```
