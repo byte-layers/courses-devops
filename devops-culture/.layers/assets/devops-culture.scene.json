@@ -1,0 +1,811 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "devops-culture",
+ "title": "DevOps : une culture avant des outils",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "développement"
+  },
+  {
+   "tone": "b",
+   "label": "exploitation"
+  },
+  {
+   "tone": "n",
+   "label": "production"
+  },
+  {
+   "tone": "g",
+   "label": "tests"
+  },
+  {
+   "tone": "i",
+   "label": "sécurité"
+  }
+ ],
+ "entities": [
+  {
+   "id": "dev",
+   "kind": "node",
+   "at": [
+    -10,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    3.2,
+    1
+   ],
+   "title": "développement",
+   "sub": "veut changer vite",
+   "detail": "Le **développement** (*dev*) écrit le code et ajoute des fonctionnalités. Son objectif : livrer souvent."
+  },
+  {
+   "id": "mur",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "r",
+   "size": [
+    1.4,
+    9,
+    1
+   ],
+   "detail": "Le **mur** : deux équipes, deux objectifs, et un passage de relais au lieu d'un travail commun."
+  },
+  {
+   "id": "ops",
+   "kind": "node",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    3.2,
+    1
+   ],
+   "title": "exploitation",
+   "sub": "veut que ça tienne",
+   "detail": "L'**exploitation** (*ops*, pour *operations*) installe et fait tourner l'application. Son objectif : qu'elle ne tombe pas."
+  },
+  {
+   "id": "prod",
+   "kind": "node",
+   "at": [
+    10,
+    7
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    3.2,
+    1
+   ],
+   "title": "production",
+   "sub": "l'appli des clients",
+   "detail": "La **production** : l'application réelle, celle que les clients utilisent."
+  },
+  {
+   "id": "c-cult",
+   "kind": "node",
+   "at": [
+    0,
+    5
+   ],
+   "tone": "v",
+   "size": [
+    22,
+    3.2,
+    1
+   ],
+   "title": "culture",
+   "sub": "objectifs partagés, confiance",
+   "detail": "La **culture** : dev et ops visent le même résultat, le service rendu aux clients, et partagent les incidents au lieu de chercher un coupable."
+  },
+  {
+   "id": "c-prat",
+   "kind": "node",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "g",
+   "size": [
+    17,
+    3.2,
+    1
+   ],
+   "title": "pratiques",
+   "sub": "automatiser, mesurer, partager",
+   "detail": "Les **pratiques** : automatiser les tests et les livraisons, mesurer ce qui se passe, partager le savoir."
+  },
+  {
+   "id": "c-out",
+   "kind": "node",
+   "at": [
+    0,
+    -3
+   ],
+   "tone": "b",
+   "size": [
+    12,
+    3.2,
+    1
+   ],
+   "title": "outils",
+   "sub": "pipeline, conteneurs, supervision",
+   "detail": "Les **outils** : ils servent les pratiques. Achetés seuls, ils ne changent rien à la façon de travailler."
+  },
+  {
+   "id": "b-plan",
+   "kind": "node",
+   "at": [
+    -11.7,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "planifier",
+   "detail": "La boucle DevOps enchaîne huit étapes. Les quatre du haut sont surtout celles du **développement**, les quatre du bas celles de l'**exploitation**."
+  },
+  {
+   "id": "b-code",
+   "kind": "node",
+   "at": [
+    -3.9,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "coder"
+  },
+  {
+   "id": "b-build",
+   "kind": "node",
+   "at": [
+    3.9,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "construire"
+  },
+  {
+   "id": "b-test",
+   "kind": "node",
+   "at": [
+    11.7,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "tester"
+  },
+  {
+   "id": "b-rel",
+   "kind": "node",
+   "at": [
+    11.7,
+    3.6
+   ],
+   "tone": "b",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "livrer"
+  },
+  {
+   "id": "b-dep",
+   "kind": "node",
+   "at": [
+    3.9,
+    3.6
+   ],
+   "tone": "b",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "déployer"
+  },
+  {
+   "id": "b-run",
+   "kind": "node",
+   "at": [
+    -3.9,
+    3.6
+   ],
+   "tone": "b",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "exploiter"
+  },
+  {
+   "id": "b-mon",
+   "kind": "node",
+   "at": [
+    -11.7,
+    3.6
+   ],
+   "tone": "b",
+   "size": [
+    5.4,
+    2.6,
+    1
+   ],
+   "title": "surveiller"
+  },
+  {
+   "id": "o-small",
+   "kind": "layer",
+   "at": [
+    -8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "petite structure",
+   "detail": "Une PME, un éditeur de logiciel en ligne, une infrastructure entièrement gérée par un fournisseur de cloud."
+  },
+  {
+   "id": "o-team",
+   "kind": "layer",
+   "at": [
+    0,
+    1
+   ],
+   "tone": "v",
+   "size": [
+    11.5,
+    9.5,
+    1
+   ],
+   "in": "o-small",
+   "title": "une équipe produit",
+   "detail": "Une **équipe transverse** : toutes les compétences dans la même équipe, du code à la production."
+  },
+  {
+   "id": "o-r1",
+   "kind": "node",
+   "at": [
+    -2.8,
+    -1.4
+   ],
+   "tone": "v",
+   "size": [
+    4.6,
+    2.4,
+    1
+   ],
+   "in": "o-team",
+   "title": "dev"
+  },
+  {
+   "id": "o-r2",
+   "kind": "node",
+   "at": [
+    2.8,
+    -1.4
+   ],
+   "tone": "b",
+   "size": [
+    4.6,
+    2.4,
+    1
+   ],
+   "in": "o-team",
+   "title": "ops"
+  },
+  {
+   "id": "o-r3",
+   "kind": "node",
+   "at": [
+    -2.8,
+    2.4
+   ],
+   "tone": "g",
+   "size": [
+    4.6,
+    2.4,
+    1
+   ],
+   "in": "o-team",
+   "title": "tests"
+  },
+  {
+   "id": "o-r4",
+   "kind": "node",
+   "at": [
+    2.8,
+    2.4
+   ],
+   "tone": "i",
+   "size": [
+    4.6,
+    2.4,
+    1
+   ],
+   "in": "o-team",
+   "title": "sécurité"
+  },
+  {
+   "id": "o-big",
+   "kind": "layer",
+   "at": [
+    8.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "grande structure",
+   "detail": "Une grande entreprise garde son organisation agile en équipes, et ajoute des ponts entre elles."
+  },
+  {
+   "id": "o-p1",
+   "kind": "node",
+   "at": [
+    -3,
+    -3.2
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    3,
+    1
+   ],
+   "in": "o-big",
+   "title": "équipe produit"
+  },
+  {
+   "id": "o-p2",
+   "kind": "node",
+   "at": [
+    3,
+    -3.2
+   ],
+   "tone": "v",
+   "size": [
+    5.4,
+    3,
+    1
+   ],
+   "in": "o-big"
+  },
+  {
+   "id": "o-plat",
+   "kind": "node",
+   "at": [
+    0,
+    1.4
+   ],
+   "tone": "b",
+   "size": [
+    11.5,
+    2.6,
+    1
+   ],
+   "in": "o-big",
+   "title": "équipe plateforme",
+   "sub": "pipelines et outils partagés",
+   "detail": "Une **équipe plateforme** fournit aux équipes produit les pipelines, les environnements et les outils, prêts à l'emploi."
+  },
+  {
+   "id": "o-ops",
+   "kind": "node",
+   "at": [
+    0,
+    4.8
+   ],
+   "tone": "b",
+   "size": [
+    11.5,
+    2.6,
+    1
+   ],
+   "in": "o-big",
+   "title": "exploitation",
+   "sub": "périmètre élargi",
+   "detail": "L'exploitation existante voit son **périmètre élargi** : automatisation, accompagnement des équipes."
+  }
+ ],
+ "steps": [
+  {
+   "id": "mur",
+   "label": "Le mur",
+   "title": "Deux équipes, deux objectifs",
+   "body": [
+    "Le développement livre, l'exploitation installe : chacun de son côté du mur."
+   ],
+   "show": [
+    "dev",
+    "mur",
+    "ops",
+    "prod"
+   ],
+   "links": [
+    {
+     "from": "dev",
+     "to": "ops"
+    },
+    {
+     "from": "ops",
+     "to": "prod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "dev",
+      "ops"
+     ],
+     "label": "version",
+     "explain": [
+      "Le développement termine une version et la **passe par-dessus le mur**."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "ops",
+      "prod"
+     ],
+     "label": "installation",
+     "explain": [
+      "L'exploitation l'installe en production, sans l'avoir vue naître."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "prod",
+       "tone": "r",
+       "label": "incident"
+      }
+     ],
+     "say": "Un **incident** : l'application tombe chez les clients."
+    },
+    {
+     "do": "send",
+     "path": [
+      "ops",
+      "dev"
+     ],
+     "label": "« c'est votre code »",
+     "explain": [
+      "L'exploitation renvoie la faute au code ; le développement répond que « ça marchait chez lui »."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "mur",
+       "tone": "y"
+      }
+     ],
+     "say": "Le mur coûte cher : on livre **moins souvent**, et chaque livraison fait peur."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "couches",
+   "label": "Trois étages",
+   "title": "Une culture, des pratiques, des outils",
+   "body": [
+    "DevOps se construit de bas en haut."
+   ],
+   "show": [
+    "c-cult"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-cult",
+       "tone": "y"
+      }
+     ],
+     "say": "D'abord une **culture** : un objectif commun, le service rendu aux clients."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-prat"
+     ],
+     "set": [
+      {
+       "id": "c-cult",
+       "tone": "v"
+      }
+     ],
+     "say": "Sur elle, des **pratiques** : automatiser, mesurer, partager."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-out"
+     ],
+     "say": "En haut seulement, les **outils**, choisis pour servir les pratiques."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-cult",
+       "dim": true
+      },
+      {
+       "id": "c-prat",
+       "dim": true
+      }
+     ],
+     "say": "Sans les deux étages du dessous, un outil acheté ne change pas la façon de travailler."
+    },
+    {
+     "do": "wait",
+     "ms": 2800
+    }
+   ]
+  },
+  {
+   "id": "boucle",
+   "label": "La boucle",
+   "title": "Une boucle qui ne s'arrête pas",
+   "body": [
+    "Huit étapes, du besoin à la surveillance, puis on recommence."
+   ],
+   "show": [
+    "b-plan",
+    "b-code",
+    "b-build",
+    "b-test",
+    "b-rel",
+    "b-dep",
+    "b-run",
+    "b-mon"
+   ],
+   "links": [
+    {
+     "from": "b-plan",
+     "to": "b-code"
+    },
+    {
+     "from": "b-code",
+     "to": "b-build"
+    },
+    {
+     "from": "b-build",
+     "to": "b-test"
+    },
+    {
+     "from": "b-test",
+     "to": "b-rel"
+    },
+    {
+     "from": "b-rel",
+     "to": "b-dep"
+    },
+    {
+     "from": "b-dep",
+     "to": "b-run"
+    },
+    {
+     "from": "b-run",
+     "to": "b-mon"
+    },
+    {
+     "from": "b-mon",
+     "to": "b-plan"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-plan",
+      "b-code",
+      "b-build",
+      "b-test",
+      "b-rel"
+     ],
+     "label": "changement",
+     "explain": [
+      "On **planifie** un changement, puis on le **code**.",
+      "On **construit** l'application avec ce changement.",
+      "On la **teste**.",
+      "Elle est prête : on la **livre**."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-rel",
+      "b-dep",
+      "b-run",
+      "b-mon",
+      "b-plan"
+     ],
+     "label": "changement",
+     "explain": [
+      "On la **déploie** en production.",
+      "On l'**exploite** : elle sert les clients.",
+      "On la **surveille** : erreurs, lenteurs, usage.",
+      "Ce qu'on a observé **nourrit la planification suivante**."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-mon",
+       "tone": "y"
+      },
+      {
+       "id": "b-plan",
+       "tone": "y"
+      }
+     ],
+     "say": "La boucle repart : chaque tour est **court**, et chaque tour apprend du précédent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "organisations",
+   "label": "Organiser",
+   "title": "Deux façons d'organiser les équipes",
+   "body": [
+    "La taille de l'organisation change la réponse."
+   ],
+   "show": [
+    "o-small",
+    "o-team",
+    "o-r1",
+    "o-r2",
+    "o-r3",
+    "o-r4"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "o-team",
+       "tone": "y"
+      }
+     ],
+     "say": "Dans une petite structure, **une seule équipe** porte tout, du code à la production."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "o-big",
+      "o-p1",
+      "o-p2"
+     ],
+     "set": [
+      {
+       "id": "o-team",
+       "tone": "v"
+      }
+     ],
+     "say": "Dans une grande, on garde les **équipes produit**…"
+    },
+    {
+     "do": "scene",
+     "show": [
+      "o-plat"
+     ],
+     "link": [
+      {
+       "from": "o-plat",
+       "to": "o-p1"
+      },
+      {
+       "from": "o-plat",
+       "to": "o-p2"
+      }
+     ],
+     "say": "…et on ajoute une **équipe plateforme** qui leur fournit pipelines et outils."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "o-ops"
+     ],
+     "link": [
+      {
+       "from": "o-ops",
+       "to": "o-plat"
+      }
+     ],
+     "say": "L'exploitation existante reste, avec un **périmètre élargi**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}
