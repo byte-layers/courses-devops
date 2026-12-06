@@ -1,0 +1,17 @@
+title: "Comprendre DevOps et la CI/CD"
+description: "Ce que DevOps change dans une organisation, comment on le mesure, ce que fait un pipeline CI/CD et ce qui va au-delà."
+level: beginner
+tags: [devops, ci]
+prerequisites: "Aucun."
+layers:
+  - title: "DevOps"
+    summary: "Culture, organisation et transformation"
+    contents:
+      - { slug: devops-culture, role: read-first }
+      - { slug: devops-transformation }
+      - { slug: ci-cd-tools-landscape }
+  - title: "La CI/CD et au-delà"
+    summary: "Le principe d'un pipeline, et les pratiques qui s'appuient dessus"
+    contents:
+      - { slug: ci-cd-why, role: read-first }
+      - { slug: beyond-ci-cd }
