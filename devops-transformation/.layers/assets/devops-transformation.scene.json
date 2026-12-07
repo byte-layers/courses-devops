@@ -210,10 +210,11 @@
    "tone": "y",
    "size": [
     5.6,
-    2.4,
+    2.8,
     1
    ],
-   "title": "risque",
+   "title": "dépendance",
+   "sub": "une seule personne",
    "detail": "Moins **dépendre d'une seule personne** : le savoir est écrit et automatisé."
   },
   {
@@ -226,11 +227,12 @@
    "tone": "y",
    "size": [
     5.6,
-    2.4,
+    2.8,
     1
    ],
-   "title": "accueil",
-   "detail": "Un nouveau prend la main plus vite : les départs et arrivées (le **turnover**) coûtent moins cher."
+   "title": "turnover",
+   "sub": "intégrer un nouveau",
+   "detail": "Les départs et arrivées (le **turnover**) coûtent moins cher : un nouveau devient autonome plus vite."
   },
   {
    "id": "g-3",
@@ -242,10 +244,11 @@
    "tone": "y",
    "size": [
     5.6,
-    2.4,
+    2.8,
     1
    ],
-   "title": "sécurité",
+   "title": "traçabilité",
+   "sub": "qui a changé quoi",
    "detail": "Des processus **tracés** : on sait qui a changé quoi, et quand."
   },
   {
@@ -258,10 +261,11 @@
    "tone": "y",
    "size": [
     5.6,
-    2.4,
+    2.8,
     1
    ],
    "title": "partage",
+   "sub": "préparer le run",
    "detail": "Le savoir circule, et le passage à l'exploitation quotidienne (le *run*) se prépare."
   },
   {
@@ -274,10 +278,11 @@
    "tone": "y",
    "size": [
     5.6,
-    2.4,
+    2.8,
     1
    ],
-   "title": "maintenance",
+   "title": "bugs",
+   "sub": "par version",
    "detail": "Moins de **bugs par version**, donc moins de support."
   },
   {

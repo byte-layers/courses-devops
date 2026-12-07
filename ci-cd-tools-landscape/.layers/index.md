@@ -47,7 +47,7 @@ lesson: assets/ci-cd-tools-landscape.scene.json
 step: jungle
 ```
 
-Le code vit dans un outil de **gestion de sources** : on l'appelle une **forge**, car elle héberge aussi les tickets et les relectures. La CI/CD construit et teste. Un **gestionnaire d'artefacts** range les versions produites, comme Nexus ou Artifactory. D'autres familles couvrent les conteneurs, les tests, l'infrastructure, la surveillance et la sécurité. Personne ne les connaît toutes : on choisit **par besoin**, et des cartes comme la *Periodic Table of DevSecOps Tools* aident à s'y retrouver.
+Le code vit dans un outil de **gestion de sources** : on l'appelle une **forge**, car elle héberge aussi les tickets et les relectures. La CI/CD construit et teste. Un **gestionnaire d'artefacts** range les versions produites, comme Nexus ou Artifactory. D'autres familles se rattachent chacune à une étape de la boucle : la planification, les conteneurs, l'infrastructure, la surveillance. Deux sont **transverses** et servent à chaque étape : les tests et la sécurité. Personne ne les connaît toutes : on choisit **par besoin**, et des cartes comme la *Periodic Table of DevSecOps Tools* aident à s'y retrouver.
 
 ## 3 - Trois familles d'outils de CI/CD
 

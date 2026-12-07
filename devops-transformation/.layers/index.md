@@ -48,7 +48,7 @@ step: couts
 
 Un défaut trouvé tôt coûte moins cher qu'un défaut trouvé en production.
 
-Pour convaincre la direction de notre entreprise, on chiffre des situations concrètes : la **dépendance à une seule personne**, le temps d'accueil d'un nouveau, la **traçabilité** des changements, le partage du savoir avant le passage en exploitation, le nombre de bugs par version.
+Pour convaincre la direction de notre entreprise, on chiffre des situations concrètes : la **dépendance à une seule personne**, le temps qu'il faut à un nouvel arrivant pour être autonome (le coût du **turnover**, les départs et arrivées), la **traçabilité** des changements, le partage du savoir avant le passage en exploitation, le nombre de bugs par version.
 
 ## 3 - Les phases d'une transformation
 

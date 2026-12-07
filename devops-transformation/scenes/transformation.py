@@ -57,13 +57,13 @@ c_ents = [
     ent("c-n1", "node", (0, -0.6), (12.5, 2.4), "r", parent="c-n", title="défauts internes", sub="bugs trouvés avant la production, reprises"),
     ent("c-n2", "node", (0, 2.6), (12.5, 2.4), "r", parent="c-n", title="défauts externes", sub="incidents, clients perdus, pénalités"),
 ]
-GAINS = [("g-1", "risque", "Moins **dépendre d'une seule personne** : le savoir est écrit et automatisé."),
-         ("g-2", "accueil", "Un nouveau prend la main plus vite : les départs et arrivées (le **turnover**) coûtent moins cher."),
-         ("g-3", "sécurité", "Des processus **tracés** : on sait qui a changé quoi, et quand."),
-         ("g-4", "partage", "Le savoir circule, et le passage à l'exploitation quotidienne (le *run*) se prépare."),
-         ("g-5", "maintenance", "Moins de **bugs par version**, donc moins de support.")]
+GAINS = [("g-1", "dépendance", "une seule personne", "Moins **dépendre d'une seule personne** : le savoir est écrit et automatisé."),
+         ("g-2", "turnover", "intégrer un nouveau", "Les départs et arrivées (le **turnover**) coûtent moins cher : un nouveau devient autonome plus vite."),
+         ("g-3", "traçabilité", "qui a changé quoi", "Des processus **tracés** : on sait qui a changé quoi, et quand."),
+         ("g-4", "partage", "préparer le run", "Le savoir circule, et le passage à l'exploitation quotidienne (le *run*) se prépare."),
+         ("g-5", "bugs", "par version", "Moins de **bugs par version**, donc moins de support.")]
 gx = [-12.8, -6.4, 0, 6.4, 12.8]
-c_ents += [ent(i, "node", (gx[k], 6.2), (5.6, 2.4), "y", title=t, detail=d) for k, (i, t, d) in enumerate(GAINS)]
+c_ents += [ent(i, "node", (gx[k], 6.2), (5.6, 2.8), "y", title=t, sub=sb, detail=d) for k, (i, t, sb, d) in enumerate(GAINS)]
 step_c = {
     "id": "couts", "label": "Les coûts", "title": "Payer avant, ou payer plus après",
     "body": ["La qualité a un coût ; son absence aussi."],

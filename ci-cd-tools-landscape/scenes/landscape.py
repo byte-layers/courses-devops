@@ -42,33 +42,39 @@ step_e = {
     ],
 }
 
-# ---------- 2. la jungle des outils
-FAM = [("j-scm", "gestion de sources", "GitLab, GitHub, Gitea", "v"),
-       ("j-ci", "CI/CD", "GitLab CI, Actions, Jenkins", "b"),
-       ("j-art", "artefacts", "Nexus, Artifactory", "g"),
-       ("j-ctr", "conteneurs", "Docker, Kubernetes", "g"),
-       ("j-test", "tests et qualité", "Playwright, SonarQube", "g"),
-       ("j-iac", "infrastructure as code", "Terraform, Ansible", "g"),
-       ("j-obs", "surveillance", "Prometheus, Grafana", "g"),
-       ("j-sec", "sécurité", "Trivy, gitleaks", "g"),
-       ("j-plan", "planification", "issues, tableaux", "g")]
-jx, jy = [-10.6, 0, 10.6], [-4.4, 0, 4.4]
-j_ents = [ent(i, "node", (jx[k % 3], jy[k // 3]), (9.8, 3.4), t, title=n, sub=s) for k, (i, n, s, t) in enumerate(FAM)]
-j_ents[2]["detail"] = "Un **gestionnaire d'artefacts** range les versions produites (paquets, archives, images) pour qu'on puisse les retrouver et les installer."
+# ---------- 2. la jungle des outils : le cœur, les familles d'une étape, les transverses
+j_ents = [
+    ent("j-scm", "node", (-6, -5.6), (10, 3), "v", title="gestion de sources", sub="GitLab, GitHub, Gitea"),
+    ent("j-ci", "node", (6, -5.6), (10, 3), "b", title="CI/CD", sub="GitLab CI, Actions, Jenkins"),
+    ent("j-step", "layer", (-4.5, 3), (23, 9.5), "n", title="une famille par étape de la boucle"),
+    ent("j-plan", "node", (-7.4, -1.4), (7, 2.8), "g", parent="j-step", title="planification", sub="issues, tableaux"),
+    ent("j-art", "node", (0, -1.4), (7, 2.8), "g", parent="j-step", title="artefacts", sub="Nexus, Artifactory",
+        detail="Un **gestionnaire d'artefacts** range les versions produites (paquets, archives, images) pour qu'on puisse les retrouver et les installer."),
+    ent("j-ctr", "node", (7.4, -1.4), (7, 2.8), "g", parent="j-step", title="conteneurs", sub="Docker, Kubernetes"),
+    ent("j-iac", "node", (-3.7, 2.3), (7, 2.8), "g", parent="j-step", title="infra as code", sub="Terraform, Ansible"),
+    ent("j-obs", "node", (3.7, 2.3), (7, 2.8), "g", parent="j-step", title="surveillance", sub="Prometheus, Grafana"),
+    ent("j-tr", "layer", (12.5, 3), (8.5, 9.5), "n", title="transverses",
+        detail="Ces familles ne sont pas liées à une étape : elles servent à **chaque étape** de la boucle."),
+    ent("j-test", "node", (0, -1.4), (7, 2.8), "i", parent="j-tr", title="tests, qualité", sub="Playwright, Sonar"),
+    ent("j-sec", "node", (0, 2.3), (7, 2.8), "i", parent="j-tr", title="sécurité", sub="Trivy, gitleaks"),
+]
+STEP_FAM = ["j-step", "j-plan", "j-art", "j-ctr", "j-iac", "j-obs"]
 step_j = {
     "id": "jungle", "label": "La jungle", "title": "Une famille d'outils par besoin",
     "body": ["Chaque besoin de la boucle a ses outils."],
-    "show": [f[0] for f in FAM],
+    "show": ["j-scm", "j-ci"],
     "script": [
         wait(800),
         scene(say="Le code vit dans un outil de **gestion de sources**, la forge.", set=[{"id": "j-scm", "tone": "y"}]),
         wait(600),
         scene(say="La **CI/CD** construit, teste et livre.", set=[{"id": "j-scm", "tone": "v"}, {"id": "j-ci", "tone": "y"}]),
         wait(600),
-        scene(say="Autour, d'autres familles : **artefacts**, conteneurs, tests, infrastructure, surveillance, sécurité.",
-              set=[{"id": "j-ci", "tone": "b"}, {"id": "j-art", "tone": "y"}]),
-        wait(600),
-        scene(say="Inutile de tout connaître : on choisit **par besoin**.", set=[{"id": "j-art", "tone": "g"}]),
+        scene(say="Autour, une famille par **étape** : planifier, livrer (artefacts), déployer (conteneurs, infrastructure), surveiller.",
+              show=STEP_FAM, set=[{"id": "j-ci", "tone": "b"}]),
+        wait(700),
+        scene(say="D'autres sont **transverses** : les tests et la sécurité servent à chaque étape.", show=["j-tr", "j-test", "j-sec"]),
+        wait(700),
+        scene(say="Inutile de tout connaître : on choisit **par besoin**.", set=[{"id": "j-art", "tone": "y"}]),
         wait(3000),
     ],
 }
@@ -141,17 +147,8 @@ step_gh = {
     "widgets": [{"kind": "editor", "title": ".github/workflows/ci.yml", "lang": "text", "lines": GH}],
     "script": [
         wait(800),
-        {"do": "line", "n": 1},
-        scene(say="Le **déclencheur** est écrit : ici, chaque envoi de code.", set=[{"id": "m-gh", "tone": "y"}]),
-        wait(700),
-        {"do": "line", "n": 5},
-        scene(say="Le même **conteneur** Node.js.", set=[{"id": "m-gh", "tone": "v"}]),
-        wait(700),
-        {"do": "line", "n": 7},
-        scene(say="Une étape de plus : **récupérer le code**, que GitLab fait d'office.", set=[{"id": "m-gh", "tone": "y"}]),
-        wait(700),
-        {"do": "line", "n": 8},
-        scene(say="Puis les **mêmes commandes**.", set=[{"id": "m-gh", "tone": "v"}]),
+        scene(say="Le même job : un **déclencheur** écrit, un runner choisi, le code récupéré, puis les **mêmes commandes**.",
+              set=[{"id": "m-gh", "tone": "y"}]),
         wait(3000),
     ],
 }
@@ -185,7 +182,7 @@ step_q = {
 
 lesson = {
     "format": "bl-scenes/0.3", "id": "ci-cd-tools-landscape", "title": "Forges et outils de CI/CD", "lang": "fr", "kit": "plan",
-    "legend": [{"tone": "v", "label": "forge"}, {"tone": "b", "label": "CI/CD"}, {"tone": "g", "label": "autre famille"}],
+    "legend": [{"tone": "v", "label": "forge"}, {"tone": "b", "label": "CI/CD"}, {"tone": "g", "label": "famille d'une étape"}, {"tone": "i", "label": "transverse"}],
     "entities": e_ents + j_ents + f_ents + m_ents + q_ents,
     "steps": [step_e, step_j, step_f, step_gl, step_gh, step_q],
 }
