@@ -438,6 +438,151 @@
    ],
    "title": "GitHub Actions",
    "sub": ".github/workflows/ci.yml"
+  },
+  {
+   "id": "m-run",
+   "kind": "node",
+   "at": [
+    0,
+    6
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.8,
+    1
+   ],
+   "title": "runner",
+   "sub": "exécute le job",
+   "detail": "Un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute."
+  },
+  {
+   "id": "q-h1",
+   "kind": "node",
+   "at": [
+    -5,
+    -8.4
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.0,
+    1
+   ],
+   "title": "auto-hébergé",
+   "sub": "sur vos machines"
+  },
+  {
+   "id": "q-h2",
+   "kind": "node",
+   "at": [
+    7,
+    -8.4
+   ],
+   "tone": "n",
+   "size": [
+    10.5,
+    2.0,
+    1
+   ],
+   "title": "SaaS",
+   "sub": "chez l'éditeur"
+  },
+  {
+   "id": "q-lib",
+   "kind": "layer",
+   "at": [
+    1,
+    -3.4
+   ],
+   "tone": "n",
+   "size": [
+    26,
+    6,
+    1
+   ],
+   "title": "logiciel libre",
+   "detail": "Un logiciel **libre** donne le droit de lire, modifier et redistribuer son code. Il est souvent gratuit, mais libre ne veut pas dire gratuit."
+  },
+  {
+   "id": "q-1",
+   "kind": "node",
+   "at": [
+    -6,
+    0.6
+   ],
+   "tone": "b",
+   "size": [
+    10.5,
+    2.6,
+    1
+   ],
+   "in": "q-lib",
+   "title": "GitLab CE, Jenkins, Gitea"
+  },
+  {
+   "id": "q-2",
+   "kind": "node",
+   "at": [
+    6,
+    0.6
+   ],
+   "tone": "b",
+   "size": [
+    10.5,
+    2.6,
+    1
+   ],
+   "in": "q-lib",
+   "title": "Codeberg (Forgejo)"
+  },
+  {
+   "id": "q-com",
+   "kind": "layer",
+   "at": [
+    1,
+    3.4
+   ],
+   "tone": "n",
+   "size": [
+    26,
+    6,
+    1
+   ],
+   "title": "licence commerciale",
+   "detail": "Une **licence commerciale** se paie et fixe ce qu'on a le droit de faire. GitLab vend ainsi des fonctions en plus de son cœur libre (*open core*)."
+  },
+  {
+   "id": "q-3",
+   "kind": "node",
+   "at": [
+    -6,
+    0.6
+   ],
+   "tone": "b",
+   "size": [
+    10.5,
+    2.6,
+    1
+   ],
+   "in": "q-com",
+   "title": "GitLab EE, Bitbucket Data Center"
+  },
+  {
+   "id": "q-4",
+   "kind": "node",
+   "at": [
+    6,
+    0.6
+   ],
+   "tone": "b",
+   "size": [
+    10.5,
+    2.6,
+    1
+   ],
+   "in": "q-com",
+   "title": "GitHub, CircleCI, Bitbucket Cloud"
   }
  ],
  "steps": [
@@ -750,6 +895,40 @@
     },
     {
      "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "m-run"
+     ],
+     "link": [
+      {
+       "from": "m-gl",
+       "to": "m-run"
+      }
+     ],
+     "set": [
+      {
+       "id": "m-gl",
+       "tone": "v"
+      }
+     ],
+     "say": "Qui exécute le job ? Un **runner**, une machine qui attend du travail."
+    },
+    {
+     "do": "send",
+     "path": [
+      "m-gl",
+      "m-run"
+     ],
+     "label": "job",
+     "explain": [
+      "Le runner **prend le job**, lance le conteneur et exécute les commandes."
+     ]
+    },
+    {
+     "do": "wait",
      "ms": 3000
     }
    ]
@@ -854,6 +1033,98 @@
       }
      ],
      "say": "Puis les **mêmes commandes**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "choisir",
+   "label": "Licence, hébergement",
+   "title": "Deux questions pour classer une offre",
+   "body": [
+    "Qui a le droit sur le code de l'outil, et où tourne-t-il ?"
+   ],
+   "show": [
+    "q-h1",
+    "q-h2",
+    "q-lib",
+    "q-1",
+    "q-2",
+    "q-com",
+    "q-3",
+    "q-4"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "q-1",
+       "tone": "y"
+      }
+     ],
+     "say": "Un outil **libre**, installé chez vous : vous l'entretenez."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "q-1",
+       "tone": "b"
+      },
+      {
+       "id": "q-2",
+       "tone": "y"
+      }
+     ],
+     "say": "Le même logiciel libre peut aussi être **hébergé** par un tiers."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "q-2",
+       "tone": "b"
+      },
+      {
+       "id": "q-3",
+       "tone": "y"
+      }
+     ],
+     "say": "Une **licence commerciale**, installée chez vous : vous payez et vous entretenez."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "q-3",
+       "tone": "b"
+      },
+      {
+       "id": "q-4",
+       "tone": "y"
+      }
+     ],
+     "say": "Un **SaaS** commercial : vous payez, l'éditeur fait tourner l'outil."
     },
     {
      "do": "wait",

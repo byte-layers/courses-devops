@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
 from plan import ent
-from scene_kit import L, scene, wait, write
+from scene_kit import L, scene, send, wait, write
 
 # ---------- 1. trois époques
 E = [("e-1", "des scripts", "lancés à la main", -11.2,
@@ -109,6 +109,8 @@ GH = ["on: push", "jobs:", "  test:", "    runs-on: ubuntu-latest", "    contain
 m_ents = [
     ent("m-gl", "node", (0, 0), (12, 3.4), "v", title="GitLab CI/CD", sub=".gitlab-ci.yml"),
     ent("m-gh", "node", (0, 0), (12, 3.4), "v", title="GitHub Actions", sub=".github/workflows/ci.yml"),
+    ent("m-run", "node", (0, 6), (9, 2.8), "b", title="runner", sub="exécute le job",
+        detail="Un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute."),
 ]
 step_gl = {
     "id": "pipeline-gitlab", "label": "GitLab CI", "title": "Un pipeline dans GitLab CI/CD",
@@ -125,6 +127,10 @@ step_gl = {
         wait(700),
         {"do": "line", "n": 4},
         scene(say="Les **commandes** : installer les dépendances, puis lancer les tests.", set=[{"id": "m-gl", "tone": "y"}]),
+        wait(700),
+        scene(say="Qui exécute le job ? Un **runner**, une machine qui attend du travail.", show=["m-run"],
+              link=[L("m-gl", "m-run")], set=[{"id": "m-gl", "tone": "v"}]),
+        send(["m-gl", "m-run"], label="job", explain=["Le runner **prend le job**, lance le conteneur et exécute les commandes."]),
         wait(3000),
     ],
 }
@@ -150,10 +156,37 @@ step_gh = {
     ],
 }
 
+# ---------- 6. licence et hébergement
+Q = [("q-lib", "logiciel libre", -3.4, [("q-1", "GitLab CE, Jenkins, Gitea"), ("q-2", "Codeberg (Forgejo)")]),
+     ("q-com", "licence commerciale", 3.4, [("q-3", "GitLab EE, Bitbucket Data Center"), ("q-4", "GitHub, CircleCI, Bitbucket Cloud")])]
+q_ents = [ent("q-h1", "node", (-5, -8.4), (10.5, 2.0), "n", title="auto-hébergé", sub="sur vos machines"),
+          ent("q-h2", "node", (7, -8.4), (10.5, 2.0), "n", title="SaaS", sub="chez l'éditeur")]
+for lid, lt, y, cells in Q:
+    q_ents.append(ent(lid, "layer", (1, y), (26, 6), "n", title=lt))
+    q_ents += [ent(cid, "node", (-6 + 12 * k, 0.6), (10.5, 2.6), "b", parent=lid, title=ct) for k, (cid, ct) in enumerate(cells)]
+q_ents[2]["detail"] = "Un logiciel **libre** donne le droit de lire, modifier et redistribuer son code. Il est souvent gratuit, mais libre ne veut pas dire gratuit."
+q_ents[5]["detail"] = "Une **licence commerciale** se paie et fixe ce qu'on a le droit de faire. GitLab vend ainsi des fonctions en plus de son cœur libre (*open core*)."
+step_q = {
+    "id": "choisir", "label": "Licence, hébergement", "title": "Deux questions pour classer une offre",
+    "body": ["Qui a le droit sur le code de l'outil, et où tourne-t-il ?"],
+    "show": [e["id"] for e in q_ents],
+    "script": [
+        wait(800),
+        scene(say="Un outil **libre**, installé chez vous : vous l'entretenez.", set=[{"id": "q-1", "tone": "y"}]),
+        wait(600),
+        scene(say="Le même logiciel libre peut aussi être **hébergé** par un tiers.", set=[{"id": "q-1", "tone": "b"}, {"id": "q-2", "tone": "y"}]),
+        wait(600),
+        scene(say="Une **licence commerciale**, installée chez vous : vous payez et vous entretenez.", set=[{"id": "q-2", "tone": "b"}, {"id": "q-3", "tone": "y"}]),
+        wait(600),
+        scene(say="Un **SaaS** commercial : vous payez, l'éditeur fait tourner l'outil.", set=[{"id": "q-3", "tone": "b"}, {"id": "q-4", "tone": "y"}]),
+        wait(3000),
+    ],
+}
+
 lesson = {
     "format": "bl-scenes/0.3", "id": "ci-cd-tools-landscape", "title": "Forges et outils de CI/CD", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "v", "label": "forge"}, {"tone": "b", "label": "CI/CD"}, {"tone": "g", "label": "autre famille"}],
-    "entities": e_ents + j_ents + f_ents + m_ents,
-    "steps": [step_e, step_j, step_f, step_gl, step_gh],
+    "entities": e_ents + j_ents + f_ents + m_ents + q_ents,
+    "steps": [step_e, step_j, step_f, step_gl, step_gh, step_q],
 }
 write(lesson, *outputs(HERE, "ci-cd-tools-landscape.scene.json", "ci-cd-tools-landscape"))

@@ -19,7 +19,7 @@ contract:
   validated_on: 2026-12-07
 ---
 
-Une équipe veut lancer les tests de son application à chaque changement. Elle découvre des dizaines d'outils aux noms proches : GitLab, GitHub Actions, Jenkins, CircleCI… Ce bit range ces outils par famille, montre un même pipeline écrit pour deux d'entre eux, et donne les critères pour choisir une association qui tient.
+Une équipe veut lancer les tests de son application Node.js à chaque changement. Elle découvre des dizaines d'outils aux noms proches : GitLab, GitHub Actions, Jenkins, CircleCI… Ce bit range ces outils par famille, montre un même pipeline écrit pour deux d'entre eux, et donne les critères pour choisir une association qui tient.
 
 **Pour qui** : toute personne qui participe au choix des outils, technicienne ou non. Elle sait ce qu'est un pipeline, ce qu'explique [CI/CD : automatiser les tests et la livraison](https://byte-layers.com/fr/bits/ci-cd-why).
 
@@ -58,18 +58,18 @@ lesson: assets/ci-cd-tools-landscape.scene.json
 step: familles
 ```
 
-Une **forge avec CI intégrée** héberge le code et exécute ses pipelines : GitLab, GitHub, Gitea ou Bitbucket. Un seul outil, une seule connexion ; Bitbucket s'associe souvent à Jira, l'outil de tickets du même éditeur. Une **CI spécialisée** se branche sur une forge existante : Jenkins s'installe chez soi, CircleCI et Travis CI sont des services en ligne. Les **plateformes cloud**, comme Azure Pipelines ou AWS CodePipeline, servent surtout quand l'application y est déjà hébergée.
+Une **forge avec CI intégrée** héberge le code et exécute ses pipelines : GitLab, GitHub, Gitea ou Bitbucket. Un seul outil, une seule connexion ; Bitbucket s'associe souvent à Jira, l'outil de tickets du même éditeur. Une **CI spécialisée** se branche sur une forge existante : Jenkins s'installe chez soi, CircleCI et Travis CI sont des services en ligne. Les **plateformes cloud**, comme Azure Pipelines ou AWS CodePipeline, sont pratiques quand l'application y est déjà hébergée.
 
 ## 4 - Un pipeline dans GitLab CI/CD
 
-Prenons une petite application Node.js. On veut installer ses dépendances puis lancer ses tests à chaque changement.
+Revenons à notre équipe et à son application Node.js : installer les dépendances puis lancer les tests, à chaque changement. On l'écrit pour deux forges très utilisées, GitLab et GitHub.
 
 ```scene
 lesson: assets/ci-cd-tools-landscape.scene.json
 step: pipeline-gitlab
 ```
 
-Dans GitLab, le pipeline s'écrit dans un fichier `.gitlab-ci.yml` à la racine du dépôt. Il contient ici un seul **job**, une tâche nommée `test`. La ligne `image` choisit le conteneur dans lequel elle tourne, et `script` liste ses commandes. Le job s'exécute sur un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute. GitLab récupère le code pour lui, sans qu'on l'écrive.
+Dans GitLab, le pipeline s'écrit dans un fichier `.gitlab-ci.yml` à la racine du dépôt. Il contient ici un seul **job**, une tâche nommée `test`. La ligne `image` choisit le **conteneur** dans lequel elle tourne : un environnement isolé, préparé à l'avance, qui contient Node.js et rien d'autre ([Pourquoi les conteneurs](https://byte-layers.com/fr/bits/containers-why)). La ligne `script` liste ses commandes. Le job s'exécute sur un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute. GitLab récupère le code pour lui, sans qu'on l'écrive.
 
 ## 5 - Le même pipeline dans GitHub Actions
 
@@ -80,7 +80,9 @@ lesson: assets/ci-cd-tools-landscape.scene.json
 step: pipeline-github
 ```
 
-GitHub Actions lit les fichiers du dossier `.github/workflows/`. Le **déclencheur** s'écrit en tête (`on: push`), le job choisit une machine (`runs-on`) et un conteneur, puis une étape récupère le code avant les mêmes commandes. Dans Jenkins, le même pipeline s'écrit dans un `Jenkinsfile`, et il faut le plugin *Docker Pipeline* pour l'exécuter dans un conteneur :
+GitHub Actions lit les fichiers du dossier `.github/workflows/`. Le **déclencheur** s'écrit en tête (`on: push`), le job choisit une machine (`runs-on`) et un conteneur, puis une étape récupère le code avant les mêmes commandes.
+
+Jenkins, l'un des plus anciens outils encore très répandus, écrit le même pipeline dans un `Jenkinsfile` ; il faut le plugin *Docker Pipeline* pour l'exécuter dans un conteneur :
 
 ```text
 pipeline {
@@ -98,11 +100,24 @@ pipeline {
 
 Trois syntaxes, une même idée : un déclencheur, un environnement, des commandes.
 
-## 6 - Choisir une association cohérente
+> ⚖️ **Remarque.** Chaque syntaxe attache le pipeline à son outil : changer d'outil, c'est réécrire tous les pipelines. C'est un coût à peser dès le premier choix.
 
-Deux questions séparent les offres. La **licence** : un logiciel **libre** (FOSS, *free and open-source software*) se lit et s'installe sans payer ; une **licence commerciale** se paie, souvent avec du support. L'**hébergement** : un outil **auto-hébergé** tourne sur vos machines, vous l'entretenez ; un service **SaaS** (*software as a service*) tourne chez l'éditeur, vous vous connectez.
+## 6 - Licence et hébergement
 
-On choisit ensuite selon l'**existant** (où vit déjà le code ?), les besoins, le coût, l'infrastructure et la sécurité (le code peut-il sortir de l'entreprise ?). Que choisiriez-vous ici ?
+Deux questions séparent les offres : qui a des droits sur le code de l'outil, et où tourne-t-il ?
+
+```scene
+lesson: assets/ci-cd-tools-landscape.scene.json
+step: choisir
+```
+
+Un logiciel **libre** (FOSS, *free and open-source software*) donne le droit de lire, modifier et redistribuer son code. Il est souvent gratuit, mais libre ne veut pas dire gratuit : GitLab publie un cœur libre et vend des fonctions en plus (on parle d'*open core*). Une **licence commerciale** se paie et fixe ce qu'on a le droit de faire. Un outil **auto-hébergé** tourne sur vos machines, et vous l'entretenez ; un service **SaaS** (*software as a service*) tourne chez l'éditeur, vous vous connectez.
+
+> ⚖️ **Remarque.** Un SaaS se paie souvent à l'usage, en minutes de calcul ou par utilisateur ; un outil auto-hébergé se paie en machines et en temps d'entretien.
+
+## 7 - Choisir une association cohérente
+
+On choisit selon l'**existant** (où vit déjà le code ?), les besoins, le coût, l'infrastructure et la sécurité (le code peut-il sortir de l'entreprise ?). Notre équipe, par exemple, a déjà son code sur GitLab.com. Que choisiriez-vous dans ces trois cas ?
 
 ```quiz
 title: "Quelle association ?"
@@ -137,7 +152,8 @@ questions:
 - Chaque besoin a sa famille d'outils : **forge**, CI/CD, **gestionnaire d'artefacts**, conteneurs, surveillance… On choisit par besoin.
 - Trois familles de CI/CD : la **forge avec CI intégrée**, la **CI spécialisée**, la **plateforme cloud**.
 - Un pipeline a partout un déclencheur, un environnement et des commandes ; un **runner** l'exécute.
-- On choisit selon la licence (**libre** ou **commerciale**), l'hébergement (**auto-hébergé** ou **SaaS**), l'existant, le coût et la sécurité.
+- On classe une offre par sa licence (**libre**, qui n'est pas forcément gratuit, ou **commerciale**) et son hébergement (**auto-hébergé** ou **SaaS**).
+- On choisit selon l'existant, les besoins, le coût et la sécurité ; changer d'outil oblige à réécrire les pipelines.
 
 La suite : [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
 
