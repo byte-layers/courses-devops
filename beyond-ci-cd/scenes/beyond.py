@@ -57,11 +57,11 @@ STAGES = [("s-code", "coder"), ("s-build", "construire"), ("s-test", "tester"), 
 s_ents = [ent(i, "node", (SX[k], -2), (5.6, 2.6), "n" if i == "s-prod" else "b", title=t) for k, (i, t) in enumerate(STAGES)]
 s_ents.append(ent("s-audit", "node", (13, 3), (5.6, 2.6), "i", title="audit", sub="à la fin",
                   detail="Un **audit de sécurité** juste avant la production : tout ce qu'il trouve oblige à revenir en arrière."))
-CHECKS = [("s-c1", "secrets", -13, "Un mot de passe ou une clé oubliés dans le code."),
-          ("s-c2", "dépendances", -6.5, "Les bibliothèques utilisées ont-elles des failles connues ? (**SCA**)"),
-          ("s-c3", "analyse du code", 0, "Le code écrit contient-il des erreurs dangereuses ? (**SAST**)"),
-          ("s-c4", "image", 6.5, "Le conteneur à déployer embarque-t-il des failles ?")]
-s_ents += [ent(i, "node", (x, 3), (5.6, 2.6), "i", title=t, detail=d) for i, t, x, d in CHECKS]
+CHECKS = [("s-c1", "secrets", -13, "s-code", "Un mot de passe ou une clé oubliés dans le code."),
+          ("s-c2", "dépendances", -6.5, "s-build", "Les bibliothèques utilisées ont-elles des failles connues ? (**SCA**)"),
+          ("s-c4", "image", 0, "s-build", "L'image construite, le paquet qui contient l'application et tout ce qu'il lui faut, embarque-t-elle des failles ?"),
+          ("s-c3", "analyse du code", 6.5, "s-test", "Le code écrit contient-il des erreurs dangereuses ? (**SAST**)")]
+s_ents += [ent(i, "node", (x, 3), (5.6, 2.6), "i", title=t, detail=d) for i, t, x, _, d in CHECKS]
 step_s = {
     "id": "shift-left", "label": "DevSecOps", "title": "La sécurité, au plus tôt",
     "body": ["La sécurité quitte la fin du parcours pour en suivre chaque étape."],
@@ -75,36 +75,46 @@ step_s = {
         wait(700),
         scene(say="DevSecOps la **décale vers la gauche** : un contrôle à chaque étape du pipeline.", ms=1000,
               hide=["s-audit"], unlink=[{"from": "s-audit", "to": "s-prod"}], show=[c[0] for c in CHECKS],
-              link=[L(c[0], STAGES[k][0]) for k, c in enumerate(CHECKS)], set=[{"id": "s-prod", "tone": "n"}]),
+              link=[L(c[0], c[3]) for c in CHECKS], set=[{"id": "s-prod", "tone": "n"}]),
         wait(700),
         scene(say="Un problème trouvé tôt se corrige **vite et pour pas cher**.", set=[{"id": "s-c1", "tone": "y"}]),
         wait(3000),
     ],
 }
 
-# ---------- 4. l'infrastructure as code
+# ---------- 4. l'infrastructure as code : créer, puis configurer
 i_ents = [
-    ent("i-file", "node", (-11.5, 0), (8, 3.2), "v", title="main.tf", sub="un serveur web",
-        detail="Un fichier qui **décrit** l'infrastructure voulue, rangé dans le dépôt Git avec le reste du code."),
-    ent("i-pipe", "node", (0, 0), (7, 3), "b", title="pipeline", sub="applique le fichier"),
-    ent("i-s1", "node", (11.5, -3), (7, 2.6), "g", title="serveur web 1"),
-    ent("i-s2", "node", (11.5, 3), (7, 2.6), "g", title="serveur web 2"),
+    ent("i-file", "node", (-12, -4.5), (7.5, 3), "v", title="main.tf", sub="Terraform : créer",
+        detail="Un fichier **Terraform** décrit les machines, réseaux ou bases de données à créer chez un fournisseur."),
+    ent("i-play", "node", (-12, 4.5), (7.5, 3), "v", title="site.yml", sub="Ansible : configurer",
+        detail="Un **playbook Ansible** décrit la configuration voulue : logiciels installés, fichiers, services, réglages d'un équipement réseau."),
+    ent("i-pipe", "node", (-1, 0), (7, 3), "b", title="pipeline", sub="applique les fichiers"),
+    ent("i-s1", "node", (11, -4.4), (7.5, 2.6), "g", title="serveur web 1"),
+    ent("i-s2", "node", (11, -0.8), (7.5, 2.6), "g", title="serveur web 2"),
+    ent("i-net", "node", (11, 4.6), (7.5, 2.8), "g", title="switch, pare-feu", sub="équipements réseau"),
 ]
 step_i = {
-    "id": "iac", "label": "IaC", "title": "L'infrastructure décrite dans un fichier",
-    "body": ["Le serveur n'est plus installé à la main : il est écrit."],
+    "id": "iac", "label": "IaC", "title": "L'infrastructure décrite dans des fichiers",
+    "body": ["Créer les serveurs, puis les configurer : deux fichiers, deux outils."],
     "show": ["i-file", "i-pipe", "i-s1"],
     "links": [L("i-file", "i-pipe"), L("i-pipe", "i-s1")],
     "script": [
         wait(700),
         send(["i-file", "i-pipe", "i-s1"], label="créer", explain=[
-            "Le fichier décrit **un serveur web** ; le pipeline le lit.",
-            "L'outil (ici Terraform) **crée** le serveur décrit."]),
-        scene(say="On veut deux serveurs : on **change le fichier**, pas les machines.",
-              set=[{"id": "i-file", "tone": "y", "sub": "deux serveurs web"}]),
-        send(["i-file", "i-pipe"], label="changement", explain=["Le changement passe par le dépôt et le pipeline, comme du code."]),
-        scene(say="L'outil ajoute le **deuxième serveur**, identique au premier.", show=["i-s2"],
+            "Le fichier Terraform décrit **un serveur web** ; le pipeline le lit.",
+            "Terraform **crée** le serveur décrit : c'est le **provisionnement**."]),
+        scene(say="La boutique a besoin de deux serveurs : on **change le fichier**, pas les machines.",
+              set=[{"id": "i-file", "tone": "y", "sub": "Terraform : deux serveurs"}]),
+        scene(say="Terraform ajoute le **deuxième serveur**, identique au premier.", show=["i-s2"],
               link=[L("i-pipe", "i-s2")], set=[{"id": "i-file", "tone": "v"}]),
+        wait(700),
+        scene(say="Les serveurs existent, mais sont vides. Un **playbook Ansible** décrit leur configuration.",
+              show=["i-play"], link=[L("i-play", "i-pipe")], set=[{"id": "i-s1", "sub": "vide"}, {"id": "i-s2", "sub": "vide"}]),
+        send(["i-play", "i-pipe", "i-s1"], label="configurer", explain=[
+            "Le pipeline lance Ansible…", "…qui installe et règle le serveur web : c'est la **gestion de configuration**."]),
+        scene(say="Ansible configure aussi les **équipements réseau** : switchs, pare-feu.", show=["i-net"],
+              link=[L("i-pipe", "i-net")], set=[{"id": "i-s1", "sub": "configuré"}, {"id": "i-s2", "sub": "configuré"}]),
+        send(["i-pipe", "i-net"], label="configurer", explain=["Les règles du pare-feu sont écrites dans le dépôt, relues et rejouables."]),
         wait(3000),
     ],
 }
@@ -129,9 +139,12 @@ step_g = {
         send(["g-repo", "g-pipe", "g-app"], label="déployer", explain=[
             "**Push** : un changement arrive dans le dépôt, le pipeline démarre.",
             "Le pipeline **pousse** la nouvelle version dans l'environnement : il doit y avoir accès."]),
+        scene(say="Quelqu'un modifie l'application **à la main** : en push, rien ne le voit avant le prochain déploiement.",
+              set=[{"id": "g-app", "tone": "r", "sub": "écart"}]),
+        wait(800),
         scene(say="**Pull** : plus de pipeline qui entre ; un agent vit **dans** l'environnement.", ms=900,
               hide=["g-pipe"], unlink=[{"from": "g-repo", "to": "g-pipe"}, {"from": "g-pipe", "to": "g-app"}],
-              show=["g-agent"], link=[L("g-agent", "g-repo"), L("g-agent", "g-app")]),
+              show=["g-agent"], link=[L("g-agent", "g-repo"), L("g-agent", "g-app")], set=[{"id": "g-app", "tone": "g", "sub": "conforme au dépôt"}]),
         send(["g-agent", "g-repo"], label="lire", explain=["L'agent **tire** l'état voulu depuis le dépôt."]),
         send(["g-agent", "g-app"], label="appliquer", explain=["Il l'applique à l'application."]),
         scene(say="Quelqu'un modifie l'application **à la main** : elle s'écarte du dépôt.",

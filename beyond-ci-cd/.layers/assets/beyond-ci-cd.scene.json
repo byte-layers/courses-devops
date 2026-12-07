@@ -269,10 +269,26 @@
    "detail": "Les bibliothèques utilisées ont-elles des failles connues ? (**SCA**)"
   },
   {
-   "id": "s-c3",
+   "id": "s-c4",
    "kind": "node",
    "at": [
     0,
+    3
+   ],
+   "tone": "i",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "title": "image",
+   "detail": "L'image construite, le paquet qui contient l'application et tout ce qu'il lui faut, embarque-t-elle des failles ?"
+  },
+  {
+   "id": "s-c3",
+   "kind": "node",
+   "at": [
+    6.5,
     3
    ],
    "tone": "i",
@@ -285,43 +301,44 @@
    "detail": "Le code écrit contient-il des erreurs dangereuses ? (**SAST**)"
   },
   {
-   "id": "s-c4",
-   "kind": "node",
-   "at": [
-    6.5,
-    3
-   ],
-   "tone": "i",
-   "size": [
-    5.6,
-    2.6,
-    1
-   ],
-   "title": "image",
-   "detail": "Le conteneur à déployer embarque-t-il des failles ?"
-  },
-  {
    "id": "i-file",
    "kind": "node",
    "at": [
-    -11.5,
-    0
+    -12,
+    -4.5
    ],
    "tone": "v",
    "size": [
-    8,
-    3.2,
+    7.5,
+    3,
     1
    ],
    "title": "main.tf",
-   "sub": "un serveur web",
-   "detail": "Un fichier qui **décrit** l'infrastructure voulue, rangé dans le dépôt Git avec le reste du code."
+   "sub": "Terraform : créer",
+   "detail": "Un fichier **Terraform** décrit les machines, réseaux ou bases de données à créer chez un fournisseur."
+  },
+  {
+   "id": "i-play",
+   "kind": "node",
+   "at": [
+    -12,
+    4.5
+   ],
+   "tone": "v",
+   "size": [
+    7.5,
+    3,
+    1
+   ],
+   "title": "site.yml",
+   "sub": "Ansible : configurer",
+   "detail": "Un **playbook Ansible** décrit la configuration voulue : logiciels installés, fichiers, services, réglages d'un équipement réseau."
   },
   {
    "id": "i-pipe",
    "kind": "node",
    "at": [
-    0,
+    -1,
     0
    ],
    "tone": "b",
@@ -331,18 +348,18 @@
     1
    ],
    "title": "pipeline",
-   "sub": "applique le fichier"
+   "sub": "applique les fichiers"
   },
   {
    "id": "i-s1",
    "kind": "node",
    "at": [
-    11.5,
-    -3
+    11,
+    -4.4
    ],
    "tone": "g",
    "size": [
-    7,
+    7.5,
     2.6,
     1
    ],
@@ -352,16 +369,32 @@
    "id": "i-s2",
    "kind": "node",
    "at": [
-    11.5,
-    3
+    11,
+    -0.8
    ],
    "tone": "g",
    "size": [
-    7,
+    7.5,
     2.6,
     1
    ],
    "title": "serveur web 2"
+  },
+  {
+   "id": "i-net",
+   "kind": "node",
+   "at": [
+    11,
+    4.6
+   ],
+   "tone": "g",
+   "size": [
+    7.5,
+    2.8,
+    1
+   ],
+   "title": "switch, pare-feu",
+   "sub": "équipements réseau"
   },
   {
    "id": "g-repo",
@@ -620,8 +653,8 @@
      "show": [
       "s-c1",
       "s-c2",
-      "s-c3",
-      "s-c4"
+      "s-c4",
+      "s-c3"
      ],
      "link": [
       {
@@ -633,12 +666,12 @@
        "to": "s-build"
       },
       {
-       "from": "s-c3",
-       "to": "s-test"
+       "from": "s-c4",
+       "to": "s-build"
       },
       {
-       "from": "s-c4",
-       "to": "s-dep"
+       "from": "s-c3",
+       "to": "s-test"
       }
      ],
      "set": [
@@ -673,9 +706,9 @@
   {
    "id": "iac",
    "label": "IaC",
-   "title": "L'infrastructure décrite dans un fichier",
+   "title": "L'infrastructure décrite dans des fichiers",
    "body": [
-    "Le serveur n'est plus installé à la main : il est écrit."
+    "Créer les serveurs, puis les configurer : deux fichiers, deux outils."
    ],
    "show": [
     "i-file",
@@ -706,8 +739,8 @@
      ],
      "label": "créer",
      "explain": [
-      "Le fichier décrit **un serveur web** ; le pipeline le lit.",
-      "L'outil (ici Terraform) **crée** le serveur décrit."
+      "Le fichier Terraform décrit **un serveur web** ; le pipeline le lit.",
+      "Terraform **crée** le serveur décrit : c'est le **provisionnement**."
      ]
     },
     {
@@ -716,21 +749,10 @@
       {
        "id": "i-file",
        "tone": "y",
-       "sub": "deux serveurs web"
+       "sub": "Terraform : deux serveurs"
       }
      ],
-     "say": "On veut deux serveurs : on **change le fichier**, pas les machines."
-    },
-    {
-     "do": "send",
-     "path": [
-      "i-file",
-      "i-pipe"
-     ],
-     "label": "changement",
-     "explain": [
-      "Le changement passe par le dépôt et le pipeline, comme du code."
-     ]
+     "say": "La boutique a besoin de deux serveurs : on **change le fichier**, pas les machines."
     },
     {
      "do": "scene",
@@ -749,7 +771,81 @@
        "tone": "v"
       }
      ],
-     "say": "L'outil ajoute le **deuxième serveur**, identique au premier."
+     "say": "Terraform ajoute le **deuxième serveur**, identique au premier."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "i-play"
+     ],
+     "link": [
+      {
+       "from": "i-play",
+       "to": "i-pipe"
+      }
+     ],
+     "set": [
+      {
+       "id": "i-s1",
+       "sub": "vide"
+      },
+      {
+       "id": "i-s2",
+       "sub": "vide"
+      }
+     ],
+     "say": "Les serveurs existent, mais sont vides. Un **playbook Ansible** décrit leur configuration."
+    },
+    {
+     "do": "send",
+     "path": [
+      "i-play",
+      "i-pipe",
+      "i-s1"
+     ],
+     "label": "configurer",
+     "explain": [
+      "Le pipeline lance Ansible…",
+      "…qui installe et règle le serveur web : c'est la **gestion de configuration**."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "i-net"
+     ],
+     "link": [
+      {
+       "from": "i-pipe",
+       "to": "i-net"
+      }
+     ],
+     "set": [
+      {
+       "id": "i-s1",
+       "sub": "configuré"
+      },
+      {
+       "id": "i-s2",
+       "sub": "configuré"
+      }
+     ],
+     "say": "Ansible configure aussi les **équipements réseau** : switchs, pare-feu."
+    },
+    {
+     "do": "send",
+     "path": [
+      "i-pipe",
+      "i-net"
+     ],
+     "label": "configurer",
+     "explain": [
+      "Les règles du pare-feu sont écrites dans le dépôt, relues et rejouables."
+     ]
     },
     {
      "do": "wait",
@@ -800,6 +896,21 @@
     },
     {
      "do": "scene",
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "r",
+       "sub": "écart"
+      }
+     ],
+     "say": "Quelqu'un modifie l'application **à la main** : en push, rien ne le voit avant le prochain déploiement."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
      "hide": [
       "g-pipe"
      ],
@@ -824,6 +935,13 @@
       {
        "from": "g-agent",
        "to": "g-app"
+      }
+     ],
+     "set": [
+      {
+       "id": "g-app",
+       "tone": "g",
+       "sub": "conforme au dépôt"
       }
      ],
      "say": "**Pull** : plus de pipeline qui entre ; un agent vit **dans** l'environnement.",

@@ -36,11 +36,17 @@ lesson: assets/beyond-ci-cd.scene.json
 step: dora
 ```
 
-Trois mesurent le **débit** : la **fréquence de déploiement**, le **délai de mise en production** d'un changement et le **temps de rétablissement** après un déploiement raté. Deux mesurent l'**instabilité** : le **taux d'échec des changements**, qui demandent une correction immédiate, et le **taux de retravail**, les déploiements faits pour corriger un problème visible.
+Trois mesurent le **débit** : la **fréquence de déploiement**, le **délai de mise en production** d'un changement et le **temps de rétablissement** après un déploiement raté ; ce dernier compte dans le débit, car tant que le service est cassé, la boutique ne livre plus rien d'autre. Deux mesurent l'**instabilité** : le **taux d'échec des changements**, la part des déploiements qui demandent une correction immédiate, et le **taux de retravail**, la part des déploiements non prévus, faits pour corriger un problème visible.
 
 ## 2 - Lire les indicateurs sans se tromper
 
-Ces indicateurs servent à **s'améliorer**, pas à classer. Trois pièges reviennent. En faire des **objectifs** : une équipe qui doit « déployer plus » découpera ses déploiements sans rien améliorer. Comparer les équipes entre elles : chacune a son contexte. Les lire **isolément** : déployer plus souvent n'a de sens que si l'instabilité ne monte pas. On les suit **dans le temps**, pour la même équipe.
+Ces indicateurs servent à **s'améliorer**, pas à classer. Trois pièges reviennent :
+
+- en faire des **objectifs** : une équipe qui doit « déployer plus » découpera ses déploiements sans rien améliorer ;
+- **comparer** les équipes entre elles : chacune a son contexte ;
+- les lire **isolément** : déployer plus souvent n'a de sens que si l'instabilité ne monte pas.
+
+On les suit **dans le temps**, pour la même équipe.
 
 Le pipeline agit sur chacun. Lequel bouge ici ?
 
@@ -73,14 +79,16 @@ questions:
 
 ## 3 - DevSecOps : la sécurité au plus tôt
 
-Dans beaucoup d'équipes, la sécurité passe **à la fin** : un audit juste avant la production. Ce qu'il trouve oblige à tout reprendre.
+Dans beaucoup d'équipes, et longtemps dans notre boutique, la sécurité passe **à la fin** : un audit juste avant la production. Ce qu'il trouve oblige à tout reprendre.
 
 ```scene
 lesson: assets/beyond-ci-cd.scene.json
 step: shift-left
 ```
 
-**DevSecOps** ajoute la sécurité (*Sec*) à DevOps : chaque étape du pipeline porte son contrôle. On parle de **shift-left**, décaler vers la gauche du schéma, c'est-à-dire plus tôt. Le pipeline cherche les secrets oubliés dans le code, les failles connues des bibliothèques (**SCA**), les erreurs dangereuses du code écrit (**SAST**) et celles de l'image à déployer. La pratique est détaillée dans [SAST, SCA, secrets, épinglage : sécuriser la chaîne logicielle](https://byte-layers.com/fr/bits/sast-sca-secrets).
+**DevSecOps** ajoute la sécurité (*Sec*) à DevOps : des contrôles s'ajoutent au fil du pipeline. On parle de **shift-left**, décaler vers la gauche du schéma, c'est-à-dire plus tôt. Le pipeline cherche les secrets oubliés dans le code, les failles connues des bibliothèques (**SCA**, *software composition analysis*), celles de l'**image** construite (le paquet qui contient l'application et tout ce qu'il lui faut pour tourner) et les erreurs dangereuses du code écrit (**SAST**, *static application security testing*).
+
+> ⚖️ **Remarque.** Chaque contrôle allonge le pipeline et signale parfois une fausse alerte. On commence par des contrôles informatifs, puis on rend bloquants ceux dont on a appris à trier les alertes. La pratique est détaillée dans [SAST, SCA, secrets, épinglage : sécuriser la chaîne logicielle](https://byte-layers.com/fr/bits/sast-sca-secrets).
 
 ## 4 - L'infrastructure as code
 
@@ -91,26 +99,30 @@ lesson: assets/beyond-ci-cd.scene.json
 step: iac
 ```
 
-Un outil lit le fichier et crée ce qu'il décrit : **Terraform** crée des machines, des réseaux ou des bases de données chez un fournisseur ; **Ansible** installe et configure des logiciels sur des machines existantes. Pour changer l'infrastructure, on change le fichier : le changement passe par une relecture et par le pipeline, comme du code. On sait qui a changé quoi, et on peut refaire le même environnement à l'identique.
+Deux familles d'outils se complètent. Le **provisionnement** crée l'infrastructure : **Terraform** crée des machines, des réseaux ou des bases de données chez un fournisseur. La **gestion de configuration** règle ce qui existe : **Ansible** installe et configure les logiciels des serveurs, et aussi des équipements réseau comme les switchs et les pare-feu.
+
+Pour changer l'infrastructure de la boutique, on change un fichier : le changement passe par une relecture et par le pipeline, comme du code. On sait qui a changé quoi, et on peut refaire le même environnement à l'identique.
 
 ## 5 - GitOps : le dépôt fait foi
 
-**GitOps** pousse l'idée plus loin : le dépôt Git décrit **tout** ce qui doit tourner, et l'environnement doit lui ressembler. Deux façons d'y arriver.
+**GitOps** pousse l'idée plus loin : le dépôt Git décrit **tout** ce qui doit tourner, et l'environnement doit lui ressembler. Souvent, cet environnement est un cluster **Kubernetes**, un ensemble de machines qui fait tourner des conteneurs. Deux façons d'y arriver.
 
 ```scene
 lesson: assets/beyond-ci-cd.scene.json
 step: gitops
 ```
 
-En **push**, le pipeline pousse la nouvelle version dans l'environnement : il doit y avoir accès. En **pull**, un agent installé dans l'environnement, comme **Argo CD** ou **Flux**, tire l'état voulu depuis le dépôt et corrige tout écart, même une modification faite à la main. Le projet OpenGitOps résume GitOps en quatre principes : un état **déclaré**, **versionné** et immuable, **tiré** automatiquement, et **réconcilié** en continu. Sur Kubernetes : [Le fichier fait foi](https://byte-layers.com/fr/bits/file-is-the-source).
+En **push**, le pipeline pousse la nouvelle version dans l'environnement : il doit détenir des accès à la production, et une modification faite à la main passe inaperçue jusqu'au déploiement suivant. En **pull**, un agent installé dans l'environnement, comme **Argo CD** ou **Flux**, tire l'état voulu depuis le dépôt et corrige tout écart. Il faut en revanche faire tourner et surveiller cet agent.
+
+Le projet OpenGitOps résume GitOps en quatre principes : un état **déclaré**, **versionné** et immuable, **tiré** automatiquement, et **réconcilié** en continu. Au sens strict, seul le pull est donc du GitOps ; le push, très répandu, en garde l'idée du dépôt qui fait foi. Ansible connaît les deux modes : lancé par un pipeline, il pousse ; avec `ansible-pull`, chaque machine tire sa configuration du dépôt. Sur Kubernetes : [Le fichier fait foi](https://byte-layers.com/fr/bits/file-is-the-source).
 
 ## Récap
 
 - **DORA** mesure la livraison avec cinq indicateurs : trois de **débit** (fréquence de déploiement, délai de mise en production, temps de rétablissement), deux d'**instabilité** (taux d'échec des changements, taux de retravail).
 - On les suit **ensemble**, dans le temps, pour s'améliorer ; jamais comme des objectifs ou un classement.
 - **DevSecOps** met un contrôle de sécurité à chaque étape du pipeline : c'est le **shift-left**.
-- L'**infrastructure as code** décrit les serveurs dans des fichiers versionnés (Terraform, Ansible).
-- **GitOps** fait du dépôt la référence : en **push**, le pipeline déploie ; en **pull**, un agent tire l'état voulu et corrige les écarts.
+- L'**infrastructure as code** décrit l'infrastructure dans des fichiers versionnés : Terraform la **crée** (provisionnement), Ansible la **configure**, serveurs et équipements réseau.
+- **GitOps** fait du dépôt la référence : en **push**, le pipeline déploie ; en **pull**, au sens strict d'OpenGitOps, un agent tire l'état voulu et corrige les écarts.
 
 La suite du parcours : l'architecture de GitLab et de ses runners.
 
