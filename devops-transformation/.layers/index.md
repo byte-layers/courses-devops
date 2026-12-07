@@ -46,7 +46,9 @@ lesson: assets/devops-transformation.scene.json
 step: couts
 ```
 
-Un défaut trouvé tôt coûte moins cher qu'un défaut trouvé en production. Pour convaincre la direction de notre entreprise, on chiffre des situations concrètes : la **dépendance à une seule personne**, le temps d'accueil d'un nouveau, la **traçabilité** des changements, le partage du savoir avant le passage en exploitation, le nombre de bugs par version.
+Un défaut trouvé tôt coûte moins cher qu'un défaut trouvé en production.
+
+Pour convaincre la direction de notre entreprise, on chiffre des situations concrètes : la **dépendance à une seule personne**, le temps d'accueil d'un nouveau, la **traçabilité** des changements, le partage du savoir avant le passage en exploitation, le nombre de bugs par version.
 
 ## 3 - Les phases d'une transformation
 
@@ -99,13 +101,13 @@ questions:
       - "Poser des tests sur le comportement actuel, puis modifier"
     correct: 2
     explanation: "Les tests posés avant décrivent ce qui marche aujourd'hui : ils signalent tout de suite ce que la modification casse."
-  - prompt: "Écrire le test avant le code, c'est…"
+  - prompt: "Écrire d'abord un test qui échoue, puis le code qui le fait passer, c'est…"
     answers:
       - "Le TDD"
       - "Le BDD"
       - "Un test de bout en bout"
     correct: 1
-    explanation: "Le TDD (test-driven development) écrit d'abord un test qui échoue, puis le code qui le fait passer. Le BDD part d'un scénario rédigé avec le métier."
+    explanation: "Le TDD (test-driven development) écrit d'abord un test qui échoue, puis le code qui le fait passer. Le BDD écrit lui aussi ses scénarios avant le code, mais il part d'un comportement décrit avec le métier."
 ```
 
 ## 5 - Les rituels qui font durer le changement
@@ -128,7 +130,7 @@ lesson: assets/devops-transformation.scene.json
 step: appuis
 ```
 
-SAFe est lourd pour une petite structure.
+SAFe est lourd quand on n'a que quelques équipes.
 
 Pour faire vivre une transformation sans risque, il existe aussi des **jeux sérieux** (*serious games*) : DevOps Dream, sur devops.games, met un dirigeant aux commandes d'une organisation qui doit livrer mieux.
 
@@ -164,7 +166,7 @@ lesson: assets/devops-transformation.scene.json
 step: dora
 ```
 
-DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai de mise en production** d'un changement (pour notre entreprise, ses deux jours de livraison manuelle en font partie), le **temps de rétablissement après un déploiement raté**, le **taux d'échec des changements** et le **taux de retravail**. Ils servent à suivre une même équipe dans le temps, pas à comparer les équipes entre elles. Ce qu'ils mesurent et comment les lire est expliqué dans [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
+DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai de mise en production** d'un changement (pour notre entreprise, ses deux jours de livraison manuelle en font partie), le **temps de rétablissement après un déploiement raté**, le **taux d'échec des changements** et le **taux de retravail**, la part des déploiements faits en urgence pour corriger un problème visible. Ils servent à suivre une même équipe dans le temps, pas à comparer les équipes entre elles. Ce qu'ils mesurent et comment les lire est expliqué dans [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
 
 ## Récap
 

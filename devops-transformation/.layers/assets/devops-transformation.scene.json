@@ -934,7 +934,7 @@
        "tone": "r"
       }
      ],
-     "say": "Investir **avant** : prévenir et détecter tôt, avec les tests et le pipeline."
+     "say": "Investir **avant** : prévenir et détecter tôt, avec les tests et les contrôles automatiques."
     },
     {
      "do": "wait",
@@ -1344,7 +1344,7 @@
        "dim": true
       }
      ],
-     "say": "Pour une seule équipe, c'est **trop lourd**."
+     "say": "Pour quelques équipes seulement, c'est **trop lourd**."
     },
     {
      "do": "wait",
