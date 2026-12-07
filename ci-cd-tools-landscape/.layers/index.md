@@ -115,6 +115,8 @@ step: choisir
 
 Un logiciel **libre** (FOSS, *free and open-source software*) donne le droit de lire, modifier et redistribuer son code. Il est souvent gratuit, mais libre ne veut pas dire gratuit : GitLab publie un cœur libre et vend des fonctions en plus (on parle d'*open core*). Une **licence commerciale** se paie et fixe ce qu'on a le droit de faire. Un outil **auto-hébergé** tourne sur vos machines, et vous l'entretenez ; un service **SaaS** (*software as a service*) tourne chez l'éditeur, vous vous connectez.
 
+La grille classe des **offres**, pas des produits : GitLab existe en version libre (CE) ou commerciale (EE) à installer chez soi, et en SaaS sur gitlab.com ; Jenkins, libre, a une version commerciale pour les entreprises, CloudBees CI.
+
 > ⚖️ **Remarque.** Un SaaS se paie souvent à l'usage, en minutes de calcul ou par utilisateur ; un outil auto-hébergé se paie en machines et en temps d'entretien.
 
 ## 7 - Choisir une association cohérente

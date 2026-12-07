@@ -608,7 +608,7 @@
     1
    ],
    "in": "q-com",
-   "title": "GitLab EE, Bitbucket Data Center"
+   "title": "GitLab EE, CloudBees CI"
   },
   {
    "id": "q-4",
@@ -624,7 +624,7 @@
     1
    ],
    "in": "q-com",
-   "title": "GitHub, CircleCI, Bitbucket Cloud"
+   "title": "gitlab.com, GitHub, CircleCI"
   }
  ],
  "steps": [
@@ -1122,7 +1122,25 @@
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "q-1",
+       "tone": "y"
+      },
+      {
+       "id": "q-3",
+       "tone": "y"
+      }
+     ],
+     "say": "Un même outil change de case : **GitLab** est libre (CE) ou commercial (EE) chez vous, et SaaS sur gitlab.com ; **Jenkins** a sa version commerciale, CloudBees CI."
+    },
+    {
+     "do": "wait",
+     "ms": 3500
     }
    ]
   }

@@ -155,7 +155,7 @@ step_gh = {
 
 # ---------- 6. licence et hébergement
 Q = [("q-lib", "logiciel libre", -3.4, [("q-1", "GitLab CE, Jenkins, Gitea"), ("q-2", "Codeberg (Forgejo)")]),
-     ("q-com", "licence commerciale", 3.4, [("q-3", "GitLab EE, Bitbucket Data Center"), ("q-4", "GitHub, CircleCI, Bitbucket Cloud")])]
+     ("q-com", "licence commerciale", 3.4, [("q-3", "GitLab EE, CloudBees CI"), ("q-4", "gitlab.com, GitHub, CircleCI")])]
 q_ents = [ent("q-h1", "node", (-5, -8.4), (10.5, 2.0), "n", title="auto-hébergé", sub="sur vos machines"),
           ent("q-h2", "node", (7, -8.4), (10.5, 2.0), "n", title="SaaS", sub="chez l'éditeur")]
 for lid, lt, y, cells in Q:
@@ -176,7 +176,10 @@ step_q = {
         scene(say="Une **licence commerciale**, installée chez vous : vous payez et vous entretenez.", set=[{"id": "q-2", "tone": "b"}, {"id": "q-3", "tone": "y"}]),
         wait(600),
         scene(say="Un **SaaS** commercial : vous payez, l'éditeur fait tourner l'outil.", set=[{"id": "q-3", "tone": "b"}, {"id": "q-4", "tone": "y"}]),
-        wait(3000),
+        wait(700),
+        scene(say="Un même outil change de case : **GitLab** est libre (CE) ou commercial (EE) chez vous, et SaaS sur gitlab.com ; **Jenkins** a sa version commerciale, CloudBees CI.",
+              set=[{"id": "q-1", "tone": "y"}, {"id": "q-3", "tone": "y"}]),
+        wait(3500),
     ],
 }
 
