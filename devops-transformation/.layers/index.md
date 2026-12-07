@@ -28,7 +28,7 @@ Adopter DevOps change les habitudes de plusieurs équipes à la fois : cela ne s
 
 ## 1 - Pourquoi une transformation se pilote
 
-Prenons une entreprise de vente en ligne, que nous suivrons tout au long du bit. Comme dans beaucoup d'entreprises, le travail y passe d'équipe en équipe comme un relais : un ticket, une attente, un autre ticket.
+Prenons une entreprise de vente en ligne d'une quarantaine de personnes, que nous suivrons tout au long du bit. Comme dans beaucoup d'entreprises, le travail y passe d'équipe en équipe comme un relais : un ticket, une attente, un autre ticket.
 
 ```scene
 lesson: assets/devops-transformation.scene.json
@@ -39,7 +39,7 @@ Rapprocher ces équipes autour d'un **objectif commun** touche à leur organisat
 
 ## 2 - Coût de la qualité, coût de la non-qualité
 
-Une transformation se justifie par des chiffres. Deux coûts s'opposent : le **coût de la qualité**, payé avant (former, automatiser les tests, contrôler), et le **coût de la non-qualité**, payé après (reprises, incidents, clients perdus).
+Pour décider d'une transformation, les chiffres pèsent lourd. Deux coûts s'opposent : le **coût de la qualité**, payé avant (former, automatiser les tests, contrôler), et le **coût de la non-qualité**, payé après (reprises, incidents, clients perdus).
 
 ```scene
 lesson: assets/devops-transformation.scene.json
@@ -57,7 +57,9 @@ lesson: assets/devops-transformation.scene.json
 step: phases
 ```
 
-On commence par **évaluer l'existant** : comment livre-t-on, en combien de temps, qu'est-ce qui casse ? Puis viennent les **premiers automatismes**, là où ils rapportent vite. On élargit ensuite le périmètre, avec des itérations plus nombreuses. Le dernier palier ne se termine pas : on **améliore en continu**, chaque itération corrigeant ce que la précédente a montré.
+Un niveau de maturité, c'est ce que l'organisation sait faire de façon fiable et répétée. On commence par **évaluer l'existant** : comment livre-t-on, en combien de temps, qu'est-ce qui casse ? Ce point de départ sert ensuite à mesurer ce que la transformation rapporte. Notre entreprise découvre ainsi qu'une livraison prend deux jours de travail manuel. Puis viennent les **premiers automatismes**, là où ils rapportent vite. On élargit ensuite le périmètre, avec des itérations plus nombreuses. Le dernier palier ne se termine pas : on **améliore en continu**, chaque itération corrigeant ce que la précédente a montré.
+
+> ⚖️ **Remarque.** Une transformation commence par **ralentir** : il faut former, écrire les premiers tests, changer des habitudes, et certains résistent au changement. Les gains arrivent après ; il faut l'annoncer pour ne pas tout arrêter au premier palier.
 
 ## 4 - Les tests, le filet de la transformation
 
@@ -74,7 +76,9 @@ Un **test de bout en bout** (*end-to-end*, E2E) joue un parcours complet comme u
 
 Les tests rendent abordable la **dette technique**, ce code ancien devenu difficile à modifier faute de temps pour l'entretenir : on le change sous leur protection, à l'occasion d'un changement ou par petite part régulière.
 
-Plus loin, le **TDD** (*test-driven development*) écrit le test avant le code, et le **BDD** (*behaviour-driven development*) part d'un scénario décrit avec le métier. Quel test écririez-vous en premier ?
+Plus loin, le **TDD** (*test-driven development*) écrit le test avant le code, et le **BDD** (*behaviour-driven development*) part d'un scénario décrit avec le métier.
+
+Pour l'application de notre entreprise, quel test écririez-vous en premier ?
 
 ```quiz
 title: "Par quoi commencer ?"
@@ -113,7 +117,7 @@ lesson: assets/devops-transformation.scene.json
 step: rituels
 ```
 
-Un point hebdomadaire suit l'avancement, une revue mensuelle regarde les mesures et décide. La **formation** donne à chacun les nouvelles pratiques, et le **retour d'expérience** après un incident cherche la cause, sans coupable. S'ils n'existent pas encore, ces rituels se posent dès le premier palier.
+Dans notre entreprise, un point hebdomadaire suit l'avancement, une revue mensuelle regarde les mesures et décide. La **formation** donne à chacun les nouvelles pratiques, et le **retour d'expérience** après un incident cherche la cause, sans coupable. S'ils n'existent pas encore, ces rituels se posent dès le premier palier.
 
 ## 6 - S'appuyer sur un cadre ou sur un jeu
 
@@ -124,7 +128,11 @@ lesson: assets/devops-transformation.scene.json
 step: appuis
 ```
 
-SAFe est lourd pour une petite structure. Pour faire vivre une transformation sans risque, il existe aussi des **jeux sérieux** (*serious games*) : DevOps Dream, sur devops.games, met un dirigeant aux commandes d'une organisation qui doit livrer mieux. Cadre ou jeu : que choisiriez-vous ?
+SAFe est lourd pour une petite structure.
+
+Pour faire vivre une transformation sans risque, il existe aussi des **jeux sérieux** (*serious games*) : DevOps Dream, sur devops.games, met un dirigeant aux commandes d'une organisation qui doit livrer mieux.
+
+Cadre ou jeu : que choisiriez-vous ?
 
 ```quiz
 title: "Quel appui choisir ?"
@@ -132,12 +140,12 @@ tracksProgress: false
 showNotice: false
 place: stage
 questions:
-  - prompt: "Une PME de quinze personnes, une seule équipe produit, veut adopter DevOps. SAFe est-il le bon point de départ ?"
+  - prompt: "Notre entreprise de vente en ligne, quarante personnes et trois équipes, veut adopter DevOps. SAFe est-il le bon point de départ ?"
     answers:
       - "Oui, c'est le cadre de référence"
       - "Non, il vise la coordination de nombreuses équipes"
     correct: 2
-    explanation: "SAFe sert à coordonner beaucoup d'équipes dans une grande organisation. Une PME commence par les paliers et les rituels, sans ce cadre."
+    explanation: "SAFe sert à coordonner beaucoup d'équipes dans une grande organisation. Avec trois équipes, notre entreprise commence par les paliers et les rituels, sans ce cadre."
   - prompt: "Le chiffrage est fait, mais le comité de direction n'a jamais vécu de transformation. Que lui proposer pour qu'il en comprenne les effets ?"
     answers:
       - "Acheter un outil d'automatisation"
@@ -149,14 +157,14 @@ questions:
 
 ## 7 - Mesurer la transformation
 
-Une transformation se pilote avec des mesures. La référence est **DORA**, un programme de recherche mené aujourd'hui par Google Cloud, qui suit la performance de la livraison logicielle depuis 2014.
+Notre entreprise veut savoir si ses efforts paient : une transformation se pilote avec des mesures. La référence est **DORA**, un programme de recherche mené aujourd'hui par Google Cloud, qui suit la performance de la livraison logicielle depuis 2014.
 
 ```scene
 lesson: assets/devops-transformation.scene.json
 step: dora
 ```
 
-DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai de changement**, le **temps de rétablissement après un déploiement raté**, le **taux d'échec des changements** et le **taux de retravail**. Ils servent à suivre une même équipe dans le temps, pas à comparer les équipes entre elles. Ce qu'ils mesurent et comment les lire est expliqué dans [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
+DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai de mise en production** d'un changement (pour notre entreprise, ses deux jours de livraison manuelle en font partie), le **temps de rétablissement après un déploiement raté**, le **taux d'échec des changements** et le **taux de retravail**. Ils servent à suivre une même équipe dans le temps, pas à comparer les équipes entre elles. Ce qu'ils mesurent et comment les lire est expliqué dans [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
 
 ## Récap
 

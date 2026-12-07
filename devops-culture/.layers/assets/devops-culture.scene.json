@@ -925,9 +925,17 @@
       {
        "from": "a-ops",
        "to": "b-dep"
+      },
+      {
+       "from": "a-ops",
+       "to": "b-run"
+      },
+      {
+       "from": "a-ops",
+       "to": "b-mon"
       }
      ],
-     "say": "L'**exploitation** déploie et fait tourner l'application."
+     "say": "L'**exploitation** déploie, fait tourner et surveille l'application."
     },
     {
      "do": "scene",

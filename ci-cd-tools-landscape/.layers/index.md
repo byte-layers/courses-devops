@@ -62,14 +62,16 @@ Une **forge avec CI intégrée** héberge le code et exécute ses pipelines : Gi
 
 ## 4 - Un pipeline dans GitLab CI/CD
 
-Revenons à notre équipe et à son application Node.js : installer les dépendances puis lancer les tests, à chaque changement. On l'écrit pour deux forges très utilisées, GitLab et GitHub.
+Revenons à notre équipe et à son application Node.js : installer les dépendances puis lancer les tests, à chaque changement. On l'écrit pour deux forges très utilisées, GitLab et GitHub, puis pour Jenkins.
 
 ```scene
 lesson: assets/ci-cd-tools-landscape.scene.json
 step: pipeline-gitlab
 ```
 
-Dans GitLab, le pipeline s'écrit dans un fichier `.gitlab-ci.yml` à la racine du dépôt. Il contient ici un seul **job**, une tâche nommée `test`. La ligne `image` choisit le **conteneur** dans lequel elle tourne : un environnement isolé, préparé à l'avance, qui contient Node.js et rien d'autre ([Pourquoi les conteneurs](https://byte-layers.com/fr/bits/containers-why)). La ligne `script` liste ses commandes. Le job s'exécute sur un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute. GitLab récupère le code pour lui, sans qu'on l'écrive.
+Dans GitLab, le pipeline s'écrit dans un fichier `.gitlab-ci.yml` à la racine du dépôt. Il contient ici un seul **job**, une tâche nommée `test`. Aucun déclencheur n'est écrit : GitLab lance le pipeline à chaque envoi de code.
+
+La ligne `image` choisit le **conteneur** dans lequel elle tourne : un environnement isolé, préparé à l'avance, qui contient Node.js et rien d'autre ([Pourquoi les conteneurs](https://byte-layers.com/fr/bits/containers-why)). La ligne `script` liste ses commandes. Le job s'exécute sur un **runner** : un programme installé sur une machine, qui prend les jobs en attente et les exécute. GitLab récupère le code pour lui, sans qu'on l'écrive.
 
 ## 5 - Le même pipeline dans GitHub Actions
 
@@ -80,7 +82,7 @@ lesson: assets/ci-cd-tools-landscape.scene.json
 step: pipeline-github
 ```
 
-GitHub Actions lit les fichiers du dossier `.github/workflows/`. Le **déclencheur** s'écrit en tête (`on: push`), le job choisit une machine (`runs-on`) et un conteneur, puis une étape récupère le code avant les mêmes commandes.
+GitHub Actions lit les fichiers du dossier `.github/workflows/`. Le **déclencheur** s'écrit en tête (`on: push`), le job choisit le type de runner qui l'exécute (`runs-on`) et un conteneur, puis une étape récupère le code avant les mêmes commandes.
 
 Jenkins, l'un des plus anciens outils encore très répandus, écrit le même pipeline dans un `Jenkinsfile` ; il faut le plugin *Docker Pipeline* pour l'exécuter dans un conteneur :
 
@@ -98,7 +100,7 @@ pipeline {
 }
 ```
 
-Trois syntaxes, une même idée : un déclencheur, un environnement, des commandes.
+Trois syntaxes, une même idée : un déclencheur (écrit ou implicite), un environnement, des commandes.
 
 > ⚖️ **Remarque.** Chaque syntaxe attache le pipeline à son outil : changer d'outil, c'est réécrire tous les pipelines. C'est un coût à peser dès le premier choix.
 
@@ -117,7 +119,7 @@ Un logiciel **libre** (FOSS, *free and open-source software*) donne le droit de 
 
 ## 7 - Choisir une association cohérente
 
-On choisit selon l'**existant** (où vit déjà le code ?), les besoins, le coût, l'infrastructure et la sécurité (le code peut-il sortir de l'entreprise ?). Notre équipe, par exemple, a déjà son code sur GitLab.com. Que choisiriez-vous dans ces trois cas ?
+On choisit selon l'**existant** (où vit déjà le code ?), les besoins, le coût, l'infrastructure et la sécurité (le code peut-il sortir de l'entreprise ?). Notre équipe, par exemple, a son code sur GitLab.com, un SaaS au cœur libre : ses pipelines intégrés sont un choix naturel. Que choisiriez-vous dans ces trois autres cas ?
 
 ```quiz
 title: "Quelle association ?"
@@ -125,12 +127,12 @@ tracksProgress: false
 showNotice: false
 place: stage
 questions:
-  - prompt: "Une équipe héberge déjà son code sur GitLab.com et part de zéro pour la CI/CD. Que choisir en premier ?"
+  - prompt: "Une équipe héberge déjà son code sur GitHub et part de zéro pour la CI/CD. Que choisir en premier ?"
     answers:
+      - "Les pipelines intégrés de GitHub, GitHub Actions"
       - "Installer un serveur Jenkins à côté"
-      - "Les pipelines intégrés de GitLab"
       - "Migrer le code vers une plateforme cloud"
-    correct: 2
+    correct: 1
     explanation: "Le code est déjà dans une forge qui sait exécuter des pipelines : un seul outil, rien à brancher ni à entretenir."
   - prompt: "Une banque interdit que son code quitte ses serveurs. Quelle sorte d'outil retenir ?"
     answers:
@@ -140,9 +142,9 @@ questions:
     explanation: "Un outil auto-hébergé tourne sur les machines de la banque : le code ne sort pas. Elle en assure l'entretien."
   - prompt: "Une entreprise a des centaines de jobs Jenkins qui marchent. Une nouvelle équipe arrive. Que lui conseiller ?"
     answers:
-      - "Tout réécrire dans un autre outil"
       - "Partir de l'existant, et changer seulement si un besoin l'exige"
-    correct: 2
+      - "Tout réécrire dans un autre outil"
+    correct: 1
     explanation: "L'existant compte : migrer coûte cher. On change d'outil pour un besoin réel, pas pour la nouveauté."
 ```
 

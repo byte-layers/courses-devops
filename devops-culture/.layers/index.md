@@ -50,14 +50,14 @@ L'ordre compte. D'abord une **culture** : un objectif commun, le service rendu a
 
 ## 3 - La boucle DevOps
 
-DevOps se dessine souvent en **boucle**, parfois en forme de huit couché, le signe de l'infini. Elle enchaîne huit étapes de la vie d'un changement : **planifier**, **coder**, **construire**, **tester**, **livrer** (produire une version prête à installer), **déployer** (l'installer en production), **exploiter** et **surveiller**.
+DevOps se dessine souvent en **boucle**, parfois en forme de huit couché, le signe de l'infini. Elle enchaîne huit étapes de la vie d'un changement : **planifier**, **coder**, **construire** (assembler le code en une application qui s'exécute), **tester**, **livrer** (produire une version prête à installer), **déployer** (l'installer en production), **exploiter** et **surveiller**.
 
 ```scene
 lesson: assets/devops-culture.scene.json
 step: boucle
 ```
 
-Pour notre application de réservation, un tour peut durer quelques jours : on ajoute le paiement en plusieurs fois, on le livre, puis on regarde s'il est utilisé. Ce que l'exploitation observe en surveillant (erreurs, lenteurs, usage) devient l'entrée du tour suivant. On parle d'**amélioration continue** : des tours courts, chacun plus sûr que le précédent. DevOps touche donc tout le cycle de vie d'une application, pas seulement sa mise en ligne.
+Pour notre application de réservation, un tour peut durer quelques jours : on ajoute le paiement en plusieurs fois, on le livre, puis on regarde s'il est utilisé. Ce que l'exploitation observe en surveillant (erreurs, lenteurs, usage) devient l'entrée du tour suivant. On parle d'**amélioration continue** : des tours courts, dont chacun profite de ce que le précédent a appris. DevOps touche donc tout le cycle de vie d'une application, pas seulement sa mise en ligne.
 
 ## 4 - Les acteurs : qui est concerné ?
 
@@ -110,13 +110,13 @@ step: organisations
 
 Une **équipe transverse**, qui réunit toutes les compétences du code à la production, fonctionne bien dans une PME, chez un éditeur de logiciel en ligne ou avec une infrastructure entièrement gérée par un fournisseur de cloud. L'application de réservation, avec une dizaine de personnes, entre dans ce cas.
 
-Dans une grande structure, cette équipe est difficile à généraliser : il faudrait réorganiser des centaines de personnes, et certaines compétences rares, comme la sécurité ou le réseau, ne peuvent pas être présentes dans chaque équipe. On garde donc l'organisation **agile** existante (des équipes qui livrent par cycles courts) et on élargit le périmètre de l'exploitation. Souvent, une **équipe plateforme** fournit à toutes les équipes les outils communs, dont les **pipelines**, ces chaînes automatiques qui testent et livrent le code.
+Dans une grande structure, cette équipe est difficile à généraliser : il faudrait réorganiser des centaines de personnes, et certaines compétences rares, comme la sécurité ou le réseau, ne peuvent pas être présentes dans chaque équipe. On garde donc l'organisation **agile** existante (des équipes qui livrent par cycles courts) et on élargit le périmètre de l'exploitation : elle automatise et accompagne les équipes, au lieu de seulement installer. Souvent, une **équipe plateforme** fournit à toutes les équipes les outils communs, dont les **pipelines**, ces chaînes automatiques qui testent et livrent le code.
 
 ## 6 - Ce que DevOps n'est pas
 
 Trois idées reçues reviennent souvent. DevOps serait un **poste** : on recrute « un DevOps » et le problème est réglé. Ce serait un **outil** qu'on achète. Ce serait la **CI/CD**, l'automatisation des tests et des livraisons, et rien d'autre.
 
-La CI/CD est un pilier technique de DevOps, mais elle ne suffit pas sans objectifs partagés ni mesures. Testez-vous sur ces trois idées.
+Testez-vous sur ces trois idées.
 
 ```quiz
 title: "Vrai ou faux ?"

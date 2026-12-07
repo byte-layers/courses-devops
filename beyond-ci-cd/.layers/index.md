@@ -103,9 +103,11 @@ Deux familles d'outils se complètent. Le **provisionnement** crée l'infrastruc
 
 Pour changer l'infrastructure de la boutique, on change un fichier : le changement passe par une relecture et par le pipeline, comme du code. On sait qui a changé quoi, et on peut refaire le même environnement à l'identique.
 
+> ⚖️ **Remarque.** L'IaC a ses contraintes : Terraform garde un **état** de ce qu'il a créé, qu'il faut stocker et protéger, et une modification faite à la main fait dériver la réalité du fichier. La frontière entre les deux outils est floue : Ansible sait aussi créer des machines, Terraform sait un peu configurer.
+
 ## 5 - GitOps : le dépôt fait foi
 
-**GitOps** pousse l'idée plus loin : le dépôt Git décrit **tout** ce qui doit tourner, et l'environnement doit lui ressembler. Souvent, cet environnement est un cluster **Kubernetes**, un ensemble de machines qui fait tourner des conteneurs. Deux façons d'y arriver.
+**GitOps** pousse l'idée plus loin : le dépôt Git décrit **tout** ce qui doit tourner, et l'environnement doit lui ressembler. Pour la boutique, cet environnement est un cluster **Kubernetes** : un ensemble de machines qui fait tourner des conteneurs, ces environnements isolés qui contiennent chacun une partie de l'application. Deux façons d'y arriver.
 
 ```scene
 lesson: assets/beyond-ci-cd.scene.json
@@ -114,13 +116,15 @@ step: gitops
 
 En **push**, le pipeline pousse la nouvelle version dans l'environnement : il doit détenir des accès à la production, et une modification faite à la main passe inaperçue jusqu'au déploiement suivant. En **pull**, un agent installé dans l'environnement, comme **Argo CD** ou **Flux**, tire l'état voulu depuis le dépôt et corrige tout écart. Il faut en revanche faire tourner et surveiller cet agent.
 
-Le projet OpenGitOps résume GitOps en quatre principes : un état **déclaré**, **versionné** et immuable, **tiré** automatiquement, et **réconcilié** en continu. Au sens strict, seul le pull est donc du GitOps ; le push, très répandu, en garde l'idée du dépôt qui fait foi. Ansible connaît les deux modes : lancé par un pipeline, il pousse ; avec `ansible-pull`, chaque machine tire sa configuration du dépôt. Sur Kubernetes : [Le fichier fait foi](https://byte-layers.com/fr/bits/file-is-the-source).
+Le projet OpenGitOps résume GitOps en quatre principes : un état **déclaré**, **versionné** et immuable, **tiré** automatiquement, et **réconcilié** en continu. Au sens strict, seul le pull est donc du GitOps ; le push, très répandu, en garde l'idée du dépôt qui fait foi.
+
+Ansible connaît les deux modes : lancé par un pipeline, il pousse ; avec `ansible-pull`, chaque machine tire sa configuration du dépôt. Sur Kubernetes : [Le fichier fait foi](https://byte-layers.com/fr/bits/file-is-the-source).
 
 ## Récap
 
 - **DORA** mesure la livraison avec cinq indicateurs : trois de **débit** (fréquence de déploiement, délai de mise en production, temps de rétablissement), deux d'**instabilité** (taux d'échec des changements, taux de retravail).
 - On les suit **ensemble**, dans le temps, pour s'améliorer ; jamais comme des objectifs ou un classement.
-- **DevSecOps** met un contrôle de sécurité à chaque étape du pipeline : c'est le **shift-left**.
+- **DevSecOps** ajoute des contrôles de sécurité tout au long du pipeline, au plus tôt : c'est le **shift-left**.
 - L'**infrastructure as code** décrit l'infrastructure dans des fichiers versionnés : Terraform la **crée** (provisionnement), Ansible la **configure**, serveurs et équipements réseau.
 - **GitOps** fait du dépôt la référence : en **push**, le pipeline déploie ; en **pull**, au sens strict d'OpenGitOps, un agent tire l'état voulu et corrige les écarts.
 

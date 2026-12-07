@@ -131,7 +131,7 @@ step_a = {
         scene(say="Le **développement** code ; la **sécurité** contrôle dès la construction.", show=["a-dev", "a-sec"],
               link=[L("a-dev", "b-code"), L("a-sec", "b-build")]),
         scene(say="Les **testeurs** vérifient la qualité.", show=["a-tst"], link=[L("a-tst", "b-test")]),
-        scene(say="L'**exploitation** déploie et fait tourner l'application.", show=["a-ops"], link=[L("a-ops", "b-dep")]),
+        scene(say="L'**exploitation** déploie, fait tourner et surveille l'application.", show=["a-ops"], link=[L("a-ops", "b-dep"), L("a-ops", "b-run"), L("a-ops", "b-mon")]),
         scene(say="Le **support** écoute les clients : ce qu'il apprend repart au début.", show=["a-sup"], link=[L("a-sup", "b-mon")]),
         wait(700),
         scene(say="Chacun voit le travail des autres : c'est **une seule boucle**.", set=[{"id": "b-plan", "tone": "y"}, {"id": "b-mon", "tone": "y"}]),

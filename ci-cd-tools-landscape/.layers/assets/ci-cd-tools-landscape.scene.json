@@ -914,7 +914,7 @@
        "tone": "v"
       }
      ],
-     "say": "Qui exécute le job ? Un **runner**, une machine qui attend du travail."
+     "say": "Qui exécute le job ? Un **runner**, un programme installé sur une machine, qui attend du travail."
     },
     {
      "do": "send",
@@ -1088,7 +1088,7 @@
        "tone": "y"
       }
      ],
-     "say": "Le même logiciel libre peut aussi être **hébergé** par un tiers."
+     "say": "Un logiciel libre peut aussi être **hébergé** par un tiers : Codeberg fait tourner Forgejo, une forge libre."
     },
     {
      "do": "wait",
