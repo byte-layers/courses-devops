@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "scenes"))
 from paths import outputs
 from plan import ent
-from scene_kit import L, scene, wait, write
+from scene_kit import L, scene, send, wait, write
 
 # ---------- 1. du relais à l'équipe
 p_ents = [
@@ -52,15 +52,15 @@ step_p = {
 c_ents = [
     ent("c-q", "layer", (-8.5, -2), (15, 9), "n", title="coût de la qualité", sub="payé avant"),
     ent("c-q1", "node", (0, -0.6), (12.5, 2.4), "g", parent="c-q", title="prévention", sub="former, automatiser les tests, relire"),
-    ent("c-q2", "node", (0, 2.6), (12.5, 2.4), "g", parent="c-q", title="détection", sub="les contrôles du pipeline"),
+    ent("c-q2", "node", (0, 2.6), (12.5, 2.4), "g", parent="c-q", title="détection", sub="les contrôles automatiques"),
     ent("c-n", "layer", (8.5, -2), (15, 9), "n", title="coût de la non-qualité", sub="payé après"),
     ent("c-n1", "node", (0, -0.6), (12.5, 2.4), "r", parent="c-n", title="défauts internes", sub="bugs trouvés avant la production, reprises"),
     ent("c-n2", "node", (0, 2.6), (12.5, 2.4), "r", parent="c-n", title="défauts externes", sub="incidents, clients perdus, pénalités"),
 ]
 GAINS = [("g-1", "risque", "Moins **dépendre d'une seule personne** : le savoir est écrit et automatisé."),
-         ("g-2", "accueil", "Un nouveau prend la main plus vite : le **turnover** coûte moins cher."),
+         ("g-2", "accueil", "Un nouveau prend la main plus vite : les départs et arrivées (le **turnover**) coûtent moins cher."),
          ("g-3", "sécurité", "Des processus **tracés** : on sait qui a changé quoi, et quand."),
-         ("g-4", "partage", "Le savoir circule, et le passage à l'exploitation (le *run*) se prépare."),
+         ("g-4", "partage", "Le savoir circule, et le passage à l'exploitation quotidienne (le *run*) se prépare."),
          ("g-5", "maintenance", "Moins de **bugs par version**, donc moins de support.")]
 gx = [-12.8, -6.4, 0, 6.4, 12.8]
 c_ents += [ent(i, "node", (gx[k], 6.2), (5.6, 2.4), "y", title=t, detail=d) for k, (i, t, d) in enumerate(GAINS)]
@@ -80,6 +80,8 @@ step_c = {
               set=[{"id": "c-n1", "dim": True}, {"id": "c-n2", "dim": True}]),
         wait(600),
         scene(say="Ce qu'une transformation peut **chiffrer**, poste par poste.", show=[g[0] for g in GAINS]),
+        wait(900),
+        scene(say="Chaque poste se chiffre en heures ou en euros.", set=[{"id": g[0], "tone": "b"} for g in GAINS]),
         wait(3200),
     ],
 }
@@ -108,6 +110,63 @@ step_f = {
         scene(say="Enfin, on **améliore en continu** : chaque itération corrige la précédente.", show=["f-4"], link=[L("f-3", "f-4")]),
         wait(600),
         scene(say="Ce n'est jamais fini : le dernier palier est une **boucle**.", set=[{"id": "f-4", "tone": "y"}]),
+        wait(3000),
+    ],
+}
+
+# ---------- 4. les tests
+t_ents = [
+    ent("t-user", "node", (-12.5, 0), (6.5, 3.4), "g", title="test de bout en bout", sub="un parcours complet",
+        detail="Un **test de bout en bout** joue un parcours comme un client : chercher, ajouter au panier, payer. Il ne connaît pas le code."),
+    ent("t-app", "layer", (4.5, 0), (23, 11), "n", title="l'application", sub="dix ans, aucun test"),
+    ent("t-m1", "node", (-8, -1), (5.6, 2.6), "b", parent="t-app", title="catalogue"),
+    ent("t-m2", "node", (0, -1), (5.6, 2.6), "b", parent="t-app", title="panier"),
+    ent("t-m3", "node", (8, -1), (5.6, 2.6), "b", parent="t-app", title="paiement"),
+    ent("t-u2", "node", (0, 3.4), (5.6, 2.2), "g", parent="t-app", title="test unitaire",
+        detail="Un **test unitaire** vérifie une seule partie du code, isolée du reste. Il est rapide, mais il faut connaître le code pour l'écrire."),
+    ent("t-u3", "node", (8, 3.4), (5.6, 2.2), "g", parent="t-app", title="test unitaire"),
+]
+step_t = {
+    "id": "tests", "label": "Les tests", "title": "Deux sortes de tests",
+    "body": ["Un filet avant de toucher au code ancien."],
+    "show": ["t-user", "t-app", "t-m1", "t-m2", "t-m3"],
+    "links": [L("t-user", "t-m1"), L("t-m1", "t-m2"), L("t-m2", "t-m3")],
+    "script": [
+        wait(700),
+        send(["t-user", "t-m1", "t-m2", "t-m3"], label="parcours", explain=[
+            "Le test de bout en bout **cherche un produit**, comme un client…", "…l'ajoute au **panier**…", "…et **paie**. Le parcours qui compte est vérifié."]),
+        scene(say="Il couvre vite ce qui compte, sans connaître le code ; il est **lent** et parfois **fragile**.", set=[{"id": "t-user", "tone": "y"}]),
+        wait(700),
+        scene(say="Au fil des changements, des **tests unitaires** vérifient chaque partie, vite.", show=["t-u2"],
+              link=[L("t-u2", "t-m2")], set=[{"id": "t-user", "tone": "g"}]),
+        scene(say="Le filet se resserre à chaque modification.", show=["t-u3"], link=[L("t-u3", "t-m3")]),
+        wait(3000),
+    ],
+}
+
+# ---------- 6. un cadre ou un jeu
+a_ents = [
+    ent("a-safe", "layer", (-7.5, 0), (16, 12), "n", title="un cadre : SAFe", sub="beaucoup d'équipes à coordonner"),
+    ent("a-t1", "node", (-4.5, -1.6), (5.6, 2.4), "v", parent="a-safe", title="équipe"),
+    ent("a-t2", "node", (1.5, -1.6), (5.6, 2.4), "v", parent="a-safe", title="équipe"),
+    ent("a-t3", "node", (-4.5, 1.6), (5.6, 2.4), "v", parent="a-safe", title="équipe"),
+    ent("a-t4", "node", (1.5, 1.6), (5.6, 2.4), "v", parent="a-safe", title="équipe"),
+    ent("a-co", "node", (0, 4.6), (12, 2.2), "b", parent="a-safe", title="coordination commune"),
+    ent("a-game", "node", (10, 0), (10, 4), "y", title="un jeu sérieux", sub="vivre les choix, sans risque",
+        detail="Un **jeu sérieux** simule une organisation : on y prend des décisions et on voit leurs effets, en quelques heures."),
+]
+step_a = {
+    "id": "appuis", "label": "Cadre ou jeu", "title": "Deux appuis pour le changement",
+    "body": ["Un cadre organise, un jeu fait comprendre."],
+    "show": [e["id"] for e in a_ents if e["id"] != "a-game"],
+    "links": [L("a-t1", "a-co"), L("a-t2", "a-co"), L("a-t3", "a-co"), L("a-t4", "a-co")],
+    "script": [
+        wait(700),
+        scene(say="**SAFe** coordonne beaucoup d'équipes avec des rendez-vous et une planification communs.", set=[{"id": "a-co", "tone": "y"}]),
+        wait(700),
+        scene(say="Pour une seule équipe, c'est **trop lourd**.", set=[{"id": "a-co", "tone": "b"}, {"id": "a-safe", "dim": True}]),
+        wait(700),
+        scene(say="Un **jeu sérieux** fait vivre une transformation à ceux qui la décident.", show=["a-game"]),
         wait(3000),
     ],
 }
@@ -168,7 +227,7 @@ lesson = {
     "legend": [{"tone": "v", "label": "dev"}, {"tone": "b", "label": "ops, débit"},
                {"tone": "g", "label": "qualité"}, {"tone": "r", "label": "non-qualité"},
                {"tone": "i", "label": "sécurité"}],
-    "entities": p_ents + c_ents + f_ents + r_ents + d_ents,
-    "steps": [step_p, step_c, step_f, step_r, step_d],
+    "entities": p_ents + c_ents + f_ents + t_ents + r_ents + a_ents + d_ents,
+    "steps": [step_p, step_c, step_f, step_t, step_r, step_a, step_d],
 }
 write(lesson, *outputs(HERE, "devops-transformation.scene.json", "devops-transformation"))

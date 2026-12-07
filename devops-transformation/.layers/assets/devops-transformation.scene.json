@@ -148,7 +148,7 @@
    ],
    "in": "c-q",
    "title": "détection",
-   "sub": "les contrôles du pipeline"
+   "sub": "les contrôles automatiques"
   },
   {
    "id": "c-n",
@@ -230,7 +230,7 @@
     1
    ],
    "title": "accueil",
-   "detail": "Un nouveau prend la main plus vite : le **turnover** coûte moins cher."
+   "detail": "Un nouveau prend la main plus vite : les départs et arrivées (le **turnover**) coûtent moins cher."
   },
   {
    "id": "g-3",
@@ -262,7 +262,7 @@
     1
    ],
    "title": "partage",
-   "detail": "Le savoir circule, et le passage à l'exploitation (le *run*) se prépare."
+   "detail": "Le savoir circule, et le passage à l'exploitation quotidienne (le *run*) se prépare."
   },
   {
    "id": "g-5",
@@ -345,6 +345,120 @@
    "detail": "Chaque itération est mesurée, et la suivante corrige ce que la mesure a montré."
   },
   {
+   "id": "t-user",
+   "kind": "node",
+   "at": [
+    -12.5,
+    0
+   ],
+   "tone": "g",
+   "size": [
+    6.5,
+    3.4,
+    1
+   ],
+   "title": "test de bout en bout",
+   "sub": "un parcours complet",
+   "detail": "Un **test de bout en bout** joue un parcours comme un client : chercher, ajouter au panier, payer. Il ne connaît pas le code."
+  },
+  {
+   "id": "t-app",
+   "kind": "layer",
+   "at": [
+    4.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    23,
+    11,
+    1
+   ],
+   "title": "l'application",
+   "sub": "dix ans, aucun test"
+  },
+  {
+   "id": "t-m1",
+   "kind": "node",
+   "at": [
+    -8,
+    -1
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "in": "t-app",
+   "title": "catalogue"
+  },
+  {
+   "id": "t-m2",
+   "kind": "node",
+   "at": [
+    0,
+    -1
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "in": "t-app",
+   "title": "panier"
+  },
+  {
+   "id": "t-m3",
+   "kind": "node",
+   "at": [
+    8,
+    -1
+   ],
+   "tone": "b",
+   "size": [
+    5.6,
+    2.6,
+    1
+   ],
+   "in": "t-app",
+   "title": "paiement"
+  },
+  {
+   "id": "t-u2",
+   "kind": "node",
+   "at": [
+    0,
+    3.4
+   ],
+   "tone": "g",
+   "size": [
+    5.6,
+    2.2,
+    1
+   ],
+   "in": "t-app",
+   "title": "test unitaire",
+   "detail": "Un **test unitaire** vérifie une seule partie du code, isolée du reste. Il est rapide, mais il faut connaître le code pour l'écrire."
+  },
+  {
+   "id": "t-u3",
+   "kind": "node",
+   "at": [
+    8,
+    3.4
+   ],
+   "tone": "g",
+   "size": [
+    5.6,
+    2.2,
+    1
+   ],
+   "in": "t-app",
+   "title": "test unitaire"
+  },
+  {
    "id": "r-team",
    "kind": "node",
    "at": [
@@ -422,6 +536,119 @@
    ],
    "title": "retour d'expérience",
    "sub": "après un incident, sans coupable"
+  },
+  {
+   "id": "a-safe",
+   "kind": "layer",
+   "at": [
+    -7.5,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    16,
+    12,
+    1
+   ],
+   "title": "un cadre : SAFe",
+   "sub": "beaucoup d'équipes à coordonner"
+  },
+  {
+   "id": "a-t1",
+   "kind": "node",
+   "at": [
+    -4.5,
+    -1.6
+   ],
+   "tone": "v",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "in": "a-safe",
+   "title": "équipe"
+  },
+  {
+   "id": "a-t2",
+   "kind": "node",
+   "at": [
+    1.5,
+    -1.6
+   ],
+   "tone": "v",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "in": "a-safe",
+   "title": "équipe"
+  },
+  {
+   "id": "a-t3",
+   "kind": "node",
+   "at": [
+    -4.5,
+    1.6
+   ],
+   "tone": "v",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "in": "a-safe",
+   "title": "équipe"
+  },
+  {
+   "id": "a-t4",
+   "kind": "node",
+   "at": [
+    1.5,
+    1.6
+   ],
+   "tone": "v",
+   "size": [
+    5.6,
+    2.4,
+    1
+   ],
+   "in": "a-safe",
+   "title": "équipe"
+  },
+  {
+   "id": "a-co",
+   "kind": "node",
+   "at": [
+    0,
+    4.6
+   ],
+   "tone": "b",
+   "size": [
+    12,
+    2.2,
+    1
+   ],
+   "in": "a-safe",
+   "title": "coordination commune"
+  },
+  {
+   "id": "a-game",
+   "kind": "node",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    10,
+    4,
+    1
+   ],
+   "title": "un jeu sérieux",
+   "sub": "vivre les choix, sans risque",
+   "detail": "Un **jeu sérieux** simule une organisation : on y prend des décisions et on voit leurs effets, en quelques heures."
   },
   {
    "id": "d-t",
@@ -744,6 +971,36 @@
     },
     {
      "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "g-1",
+       "tone": "b"
+      },
+      {
+       "id": "g-2",
+       "tone": "b"
+      },
+      {
+       "id": "g-3",
+       "tone": "b"
+      },
+      {
+       "id": "g-4",
+       "tone": "b"
+      },
+      {
+       "id": "g-5",
+       "tone": "b"
+      }
+     ],
+     "say": "Chaque poste se chiffre en heures ou en euros."
+    },
+    {
+     "do": "wait",
      "ms": 3200
     }
    ]
@@ -851,6 +1108,106 @@
    ]
   },
   {
+   "id": "tests",
+   "label": "Les tests",
+   "title": "Deux sortes de tests",
+   "body": [
+    "Un filet avant de toucher au code ancien."
+   ],
+   "show": [
+    "t-user",
+    "t-app",
+    "t-m1",
+    "t-m2",
+    "t-m3"
+   ],
+   "links": [
+    {
+     "from": "t-user",
+     "to": "t-m1"
+    },
+    {
+     "from": "t-m1",
+     "to": "t-m2"
+    },
+    {
+     "from": "t-m2",
+     "to": "t-m3"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "t-user",
+      "t-m1",
+      "t-m2",
+      "t-m3"
+     ],
+     "label": "parcours",
+     "explain": [
+      "Le test de bout en bout **cherche un produit**, comme un client…",
+      "…l'ajoute au **panier**…",
+      "…et **paie**. Le parcours qui compte est vérifié."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "t-user",
+       "tone": "y"
+      }
+     ],
+     "say": "Il couvre vite ce qui compte, sans connaître le code ; il est **lent** et parfois **fragile**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "t-u2"
+     ],
+     "link": [
+      {
+       "from": "t-u2",
+       "to": "t-m2"
+      }
+     ],
+     "set": [
+      {
+       "id": "t-user",
+       "tone": "g"
+      }
+     ],
+     "say": "Au fil des changements, des **tests unitaires** vérifient chaque partie, vite."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "t-u3"
+     ],
+     "link": [
+      {
+       "from": "t-u3",
+       "to": "t-m3"
+      }
+     ],
+     "say": "Le filet se resserre à chaque modification."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
    "id": "rituels",
    "label": "Les rituels",
    "title": "Des rendez-vous qui font durer le changement",
@@ -916,6 +1273,89 @@
       }
      ],
      "say": "Un **retour d'expérience** après chaque incident : on cherche la cause, pas un coupable."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "appuis",
+   "label": "Cadre ou jeu",
+   "title": "Deux appuis pour le changement",
+   "body": [
+    "Un cadre organise, un jeu fait comprendre."
+   ],
+   "show": [
+    "a-safe",
+    "a-t1",
+    "a-t2",
+    "a-t3",
+    "a-t4",
+    "a-co"
+   ],
+   "links": [
+    {
+     "from": "a-t1",
+     "to": "a-co"
+    },
+    {
+     "from": "a-t2",
+     "to": "a-co"
+    },
+    {
+     "from": "a-t3",
+     "to": "a-co"
+    },
+    {
+     "from": "a-t4",
+     "to": "a-co"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-co",
+       "tone": "y"
+      }
+     ],
+     "say": "**SAFe** coordonne beaucoup d'équipes avec des rendez-vous et une planification communs."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-co",
+       "tone": "b"
+      },
+      {
+       "id": "a-safe",
+       "dim": true
+      }
+     ],
+     "say": "Pour une seule équipe, c'est **trop lourd**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-game"
+     ],
+     "say": "Un **jeu sérieux** fait vivre une transformation à ceux qui la décident."
     },
     {
      "do": "wait",
