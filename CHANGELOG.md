@@ -2,6 +2,15 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## Bits agnostiques — 2026-12-08
+
+Retour de Boris : un bit se lit dans n'importe quelle stack. Phrases qui nommaient le parcours ou la stack, supposaient un geste fait ailleurs ou reprenaient l'exemple d'un autre contenu, réécrites ; « La suite : » remplacé par un lien qui dit son sujet (règle et contrôle `bit-agnostic`, layers-platform#309).
+
+- `beyond-ci-cd` v3
+- `ci-cd-tools-landscape` v2
+- `devops-culture` v2
+- `devops-transformation` v2
+
 ## beyond-ci-cd v2 — 2026-12-07
 
 - « La suite du parcours » renvoie au bit `gitlab-architecture`, publié le même jour (courses-git).

@@ -62,7 +62,7 @@ Une **forge avec CI intégrée** héberge le code et exécute ses pipelines : Gi
 
 ## 4 - Un pipeline dans GitLab CI/CD
 
-Revenons à notre équipe et à son application Node.js : installer les dépendances puis lancer les tests, à chaque changement. On l'écrit pour deux forges très utilisées, GitLab et GitHub, puis pour Jenkins.
+Revenons à notre équipe et à son application Node.js : installer les dépendances puis lancer les tests, à chaque changement. On l'écrit pour deux forges très utilisées, GitLab et GitHub, puis pour Jenkins. Node.js n'est qu'un exemple : avec Python, Java ou Go, seules l'image et les commandes changent.
 
 ```scene
 lesson: assets/ci-cd-tools-landscape.scene.json
@@ -159,7 +159,7 @@ questions:
 - On classe une offre par sa licence (**libre**, qui n'est pas forcément gratuit, ou **commerciale**) et son hébergement (**auto-hébergé** ou **SaaS**).
 - On choisit selon l'existant, les besoins, le coût et la sécurité ; changer d'outil oblige à réécrire les pipelines.
 
-La suite : [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
+Ce qui s'appuie ensuite sur un pipeline : [Au-delà de la CI/CD : DORA, DevSecOps, IaC et GitOps](https://byte-layers.com/fr/bits/beyond-ci-cd).
 
 > 📖 [GitLab CI/CD](https://docs.gitlab.com/ci/) · [GitHub Actions](https://docs.github.com/en/actions) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Jenkins et Docker](https://www.jenkins.io/doc/book/pipeline/docker/) · [Gitea Actions](https://docs.gitea.com/usage/actions/overview) · [Bitbucket Pipelines](https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-pipelines/) · [Periodic Table of DevSecOps Tools, Digital.ai](https://digital.ai/learn/devsecops-periodic-table/) · [DevOps Roadmap, roadmap.sh](https://roadmap.sh/devops)
 
