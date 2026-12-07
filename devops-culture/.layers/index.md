@@ -35,7 +35,7 @@ lesson: assets/devops-culture.scene.json
 step: mur
 ```
 
-Ces deux objectifs s'opposent. Le développement « passe la version par-dessus le mur », l'exploitation la découvre en **production**, l'application réelle des clients. Au premier incident, chacun accuse l'autre. Résultat : on livre **moins souvent**, et chaque livraison fait peur.
+Ces deux objectifs s'opposent. Le développement « passe la version par-dessus le mur », l'exploitation la découvre en **production**, l'application réelle des clients. Au premier incident, chacun accuse l'autre. Souvent, on finit par livrer **moins souvent**, et chaque livraison fait peur.
 
 ## 2 - Une culture, des pratiques, des outils
 
@@ -50,20 +50,25 @@ L'ordre compte. D'abord une **culture** : un objectif commun, le service rendu a
 
 ## 3 - La boucle DevOps
 
-DevOps se dessine souvent en **boucle**, parfois en forme de huit couché, le signe de l'infini. Elle enchaîne les étapes de la vie d'un changement, du besoin à la surveillance.
+DevOps se dessine souvent en **boucle**, parfois en forme de huit couché, le signe de l'infini. Elle enchaîne huit étapes de la vie d'un changement : **planifier**, **coder**, **construire**, **tester**, **livrer** (produire une version prête à installer), **déployer** (l'installer en production), **exploiter** et **surveiller**.
 
 ```scene
 lesson: assets/devops-culture.scene.json
 step: boucle
 ```
 
-Ce que l'exploitation observe en surveillant (erreurs, lenteurs, usage) devient l'entrée du tour suivant. On parle d'**amélioration continue** : des tours courts, chacun plus sûr que le précédent. DevOps touche donc tout le cycle de vie d'une application, pas seulement sa mise en ligne.
+Pour notre application de réservation, un tour peut durer quelques jours : on ajoute le paiement en plusieurs fois, on le livre, puis on regarde s'il est utilisé. Ce que l'exploitation observe en surveillant (erreurs, lenteurs, usage) devient l'entrée du tour suivant. On parle d'**amélioration continue** : des tours courts, chacun plus sûr que le précédent. DevOps touche donc tout le cycle de vie d'une application, pas seulement sa mise en ligne.
 
 ## 4 - Les acteurs : qui est concerné ?
 
 DevOps ne concerne pas que les développeurs et les administrateurs systèmes (*sysops*). Les **testeurs** vérifient la qualité, la **sécurité** protège l'application et ses données, le **métier** et le responsable produit décident de ce qui a de la valeur, le **support** remonte ce que vivent les clients.
 
-Chacun intervient sur la boucle, et chacun gagne à voir les autres travailler. Pour vérifier ce que vous en retenez, rattachez chaque situation à son acteur.
+```scene
+lesson: assets/devops-culture.scene.json
+step: acteurs
+```
+
+Chacun intervient sur la boucle, et chacun gagne à voir les autres travailler. Pour vérifier ce que vous en retenez, rattachez chaque situation à son acteur de l'application de réservation.
 
 ```quiz
 title: "Qui intervient ?"
@@ -84,7 +89,7 @@ questions:
       - "Les testeurs"
       - "Le métier"
     correct: 1
-    explanation: "L'exploitation surveille la production. Dans une équipe DevOps, les développeurs participent souvent à cette astreinte : ils voient ainsi ce que leur code produit."
+    explanation: "L'exploitation surveille la production. Dans une équipe DevOps, les développeurs participent souvent à cette astreinte (être joignable en dehors des heures de travail) : ils voient ainsi ce que leur code produit."
   - prompt: "Vérifier qu'aucun mot de passe n'est écrit dans le code avant une livraison."
     answers:
       - "Le support"
@@ -103,13 +108,15 @@ lesson: assets/devops-culture.scene.json
 step: organisations
 ```
 
-Une **équipe transverse**, qui réunit toutes les compétences du code à la production, fonctionne bien dans une PME, chez un éditeur de logiciel en ligne ou avec une infrastructure entièrement gérée par un fournisseur de cloud. Dans une grande structure, cette équipe idéale tient de l'utopie : on garde l'organisation agile existante, on élargit le périmètre de l'exploitation, et souvent une **équipe plateforme** fournit pipelines et outils à toutes les équipes.
+Une **équipe transverse**, qui réunit toutes les compétences du code à la production, fonctionne bien dans une PME, chez un éditeur de logiciel en ligne ou avec une infrastructure entièrement gérée par un fournisseur de cloud. L'application de réservation, avec une dizaine de personnes, entre dans ce cas.
+
+Dans une grande structure, cette équipe est difficile à généraliser : il faudrait réorganiser des centaines de personnes, et certaines compétences rares, comme la sécurité ou le réseau, ne peuvent pas être présentes dans chaque équipe. On garde donc l'organisation **agile** existante (des équipes qui livrent par cycles courts) et on élargit le périmètre de l'exploitation. Souvent, une **équipe plateforme** fournit à toutes les équipes les outils communs, dont les **pipelines**, ces chaînes automatiques qui testent et livrent le code.
 
 ## 6 - Ce que DevOps n'est pas
 
 Trois idées reçues reviennent souvent. DevOps serait un **poste** : on recrute « un DevOps » et le problème est réglé. Ce serait un **outil** qu'on achète. Ce serait la **CI/CD**, l'automatisation des tests et des livraisons, et rien d'autre.
 
-La CI/CD est le cœur technique de DevOps, mais elle ne suffit pas sans objectifs partagés ni mesures. Testez-vous sur ces trois idées.
+La CI/CD est un pilier technique de DevOps, mais elle ne suffit pas sans objectifs partagés ni mesures. Testez-vous sur ces trois idées.
 
 ```quiz
 title: "Vrai ou faux ?"

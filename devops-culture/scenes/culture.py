@@ -82,6 +82,7 @@ pos = {PH[i][0]: (XS[i], TOP) for i in range(4)}
 pos.update({PH[4 + i][0]: (XS[3 - i], BOT) for i in range(4)})
 b_ents = [ent(i, "node", pos[i], (5.4, 2.6), t, title=n) for i, n, t in PH]
 b_ents[0]["detail"] = "La boucle DevOps enchaîne huit étapes. Les quatre du haut sont surtout celles du **développement**, les quatre du bas celles de l'**exploitation**."
+b_ents[4]["detail"] = "**Livrer** : produire une version prête à installer. **Déployer** : l'installer en production, chez les clients."
 cycle = [p[0] for p in PH] + ["b-plan"]
 step_b = {
     "id": "boucle", "label": "La boucle", "title": "Une boucle qui ne s'arrête pas",
@@ -102,6 +103,38 @@ step_b = {
             "Ce qu'on a observé **nourrit la planification suivante**."]),
         scene(say="La boucle repart : chaque tour est **court**, et chaque tour apprend du précédent.",
               set=[{"id": "b-mon", "tone": "y"}, {"id": "b-plan", "tone": "y"}]),
+        wait(3000),
+    ],
+}
+
+# ---------- 4. les acteurs sur la boucle
+A = [("a-met", "métier, produit", (-11.7, -7.6), "n", "b-plan", "Le **métier** et le responsable produit décident de ce qui a de la valeur."),
+     ("a-dev", "développement", (-3.9, -7.6), "v", "b-code", None),
+     ("a-sec", "sécurité", (3.9, -7.6), "i", "b-build", "La **sécurité** pose des contrôles dès la construction, pas seulement à la fin."),
+     ("a-tst", "testeurs", (11.7, -7.6), "g", "b-test", None),
+     ("a-ops", "exploitation", (7.8, 7.6), "b", "b-dep", None),
+     ("a-sup", "support", (-11.7, 7.6), "n", "b-mon", "Le **support** remonte ce que vivent les clients : leurs questions nourrissent le tour suivant.")]
+a_ents = []
+for i, t, at, tone, _, d in A:
+    e = ent(i, "node", at, (6.6, 2.2), tone, title=t)
+    if d:
+        e["detail"] = d
+    a_ents.append(e)
+step_a = {
+    "id": "acteurs", "label": "Les acteurs", "title": "Chacun sur son étape de la boucle",
+    "body": ["Six acteurs, une seule boucle."],
+    "show": [p[0] for p in PH],
+    "links": [L(cycle[i], cycle[i + 1]) for i in range(8)],
+    "script": [
+        wait(700),
+        scene(say="Le **métier** et le produit choisissent ce qu'on planifie.", show=["a-met"], link=[L("a-met", "b-plan")]),
+        scene(say="Le **développement** code ; la **sécurité** contrôle dès la construction.", show=["a-dev", "a-sec"],
+              link=[L("a-dev", "b-code"), L("a-sec", "b-build")]),
+        scene(say="Les **testeurs** vérifient la qualité.", show=["a-tst"], link=[L("a-tst", "b-test")]),
+        scene(say="L'**exploitation** déploie et fait tourner l'application.", show=["a-ops"], link=[L("a-ops", "b-dep")]),
+        scene(say="Le **support** écoute les clients : ce qu'il apprend repart au début.", show=["a-sup"], link=[L("a-sup", "b-mon")]),
+        wait(700),
+        scene(say="Chacun voit le travail des autres : c'est **une seule boucle**.", set=[{"id": "b-plan", "tone": "y"}, {"id": "b-mon", "tone": "y"}]),
         wait(3000),
     ],
 }
@@ -147,7 +180,7 @@ lesson = {
     "format": "bl-scenes/0.3", "id": "devops-culture", "title": "DevOps : une culture avant des outils", "lang": "fr", "kit": "plan",
     "legend": [{"tone": "v", "label": "développement"}, {"tone": "b", "label": "exploitation"},
                {"tone": "n", "label": "production"}, {"tone": "g", "label": "tests"}, {"tone": "i", "label": "sécurité"}],
-    "entities": mur_ents + c_ents + b_ents + o_ents,
-    "steps": [step_mur, step_c, step_b, step_o],
+    "entities": mur_ents + c_ents + b_ents + a_ents + o_ents,
+    "steps": [step_mur, step_c, step_b, step_a, step_o],
 }
 write(lesson, *outputs(HERE, "devops-culture.scene.json", "devops-culture"))

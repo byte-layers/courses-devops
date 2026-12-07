@@ -218,7 +218,8 @@
     2.6,
     1
    ],
-   "title": "livrer"
+   "title": "livrer",
+   "detail": "**Livrer** : produire une version prête à installer. **Déployer** : l'installer en production, chez les clients."
   },
   {
    "id": "b-dep",
@@ -264,6 +265,99 @@
     1
    ],
    "title": "surveiller"
+  },
+  {
+   "id": "a-met",
+   "kind": "node",
+   "at": [
+    -11.7,
+    -7.6
+   ],
+   "tone": "n",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "métier, produit",
+   "detail": "Le **métier** et le responsable produit décident de ce qui a de la valeur."
+  },
+  {
+   "id": "a-dev",
+   "kind": "node",
+   "at": [
+    -3.9,
+    -7.6
+   ],
+   "tone": "v",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "développement"
+  },
+  {
+   "id": "a-sec",
+   "kind": "node",
+   "at": [
+    3.9,
+    -7.6
+   ],
+   "tone": "i",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "sécurité",
+   "detail": "La **sécurité** pose des contrôles dès la construction, pas seulement à la fin."
+  },
+  {
+   "id": "a-tst",
+   "kind": "node",
+   "at": [
+    11.7,
+    -7.6
+   ],
+   "tone": "g",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "testeurs"
+  },
+  {
+   "id": "a-ops",
+   "kind": "node",
+   "at": [
+    7.8,
+    7.6
+   ],
+   "tone": "b",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "exploitation"
+  },
+  {
+   "id": "a-sup",
+   "kind": "node",
+   "at": [
+    -11.7,
+    7.6
+   ],
+   "tone": "n",
+   "size": [
+    6.6,
+    2.2,
+    1
+   ],
+   "title": "support",
+   "detail": "Le **support** remonte ce que vivent les clients : leurs questions nourrissent le tour suivant."
   },
   {
    "id": "o-small",
@@ -715,6 +809,156 @@
       }
      ],
      "say": "La boucle repart : chaque tour est **court**, et chaque tour apprend du précédent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "acteurs",
+   "label": "Les acteurs",
+   "title": "Chacun sur son étape de la boucle",
+   "body": [
+    "Six acteurs, une seule boucle."
+   ],
+   "show": [
+    "b-plan",
+    "b-code",
+    "b-build",
+    "b-test",
+    "b-rel",
+    "b-dep",
+    "b-run",
+    "b-mon"
+   ],
+   "links": [
+    {
+     "from": "b-plan",
+     "to": "b-code"
+    },
+    {
+     "from": "b-code",
+     "to": "b-build"
+    },
+    {
+     "from": "b-build",
+     "to": "b-test"
+    },
+    {
+     "from": "b-test",
+     "to": "b-rel"
+    },
+    {
+     "from": "b-rel",
+     "to": "b-dep"
+    },
+    {
+     "from": "b-dep",
+     "to": "b-run"
+    },
+    {
+     "from": "b-run",
+     "to": "b-mon"
+    },
+    {
+     "from": "b-mon",
+     "to": "b-plan"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-met"
+     ],
+     "link": [
+      {
+       "from": "a-met",
+       "to": "b-plan"
+      }
+     ],
+     "say": "Le **métier** et le produit choisissent ce qu'on planifie."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-dev",
+      "a-sec"
+     ],
+     "link": [
+      {
+       "from": "a-dev",
+       "to": "b-code"
+      },
+      {
+       "from": "a-sec",
+       "to": "b-build"
+      }
+     ],
+     "say": "Le **développement** code ; la **sécurité** contrôle dès la construction."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-tst"
+     ],
+     "link": [
+      {
+       "from": "a-tst",
+       "to": "b-test"
+      }
+     ],
+     "say": "Les **testeurs** vérifient la qualité."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-ops"
+     ],
+     "link": [
+      {
+       "from": "a-ops",
+       "to": "b-dep"
+      }
+     ],
+     "say": "L'**exploitation** déploie et fait tourner l'application."
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-sup"
+     ],
+     "link": [
+      {
+       "from": "a-sup",
+       "to": "b-mon"
+      }
+     ],
+     "say": "Le **support** écoute les clients : ce qu'il apprend repart au début."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-plan",
+       "tone": "y"
+      },
+      {
+       "id": "b-mon",
+       "tone": "y"
+      }
+     ],
+     "say": "Chacun voit le travail des autres : c'est **une seule boucle**."
     },
     {
      "do": "wait",
