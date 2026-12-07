@@ -177,7 +177,7 @@ DORA propose cinq indicateurs : la **fréquence de déploiement**, le **délai d
 - Les **rituels** font durer le changement ; un cadre comme SAFe ou un jeu sérieux peuvent aider.
 - On mesure avec les indicateurs **DORA**.
 
-La suite : [Forges et outils de CI/CD : se repérer et choisir](https://byte-layers.com/fr/bits/ci-cd-tools-landscape).
+Quels outils pour automatiser : [Forges et outils de CI/CD : se repérer et choisir](https://byte-layers.com/fr/bits/ci-cd-tools-landscape).
 
 > 📖 [DORA, les indicateurs de livraison](https://dora.dev/guides/dora-metrics/) · [SAFe](https://framework.scaledagile.com/) · [DevOps Dream, jeu sérieux](https://devops.games/) · [Livre blanc Culture DevOps, vol. 3 : la qualité, OCTO](https://publication.octo.com/fr/telechargement-livre-blanc-culture-devops-vol-3)
 

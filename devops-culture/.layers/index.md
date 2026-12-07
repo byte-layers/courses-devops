@@ -153,7 +153,7 @@ questions:
 - L'organisation dépend de la taille : équipe transverse dans une petite structure, équipe plateforme et exploitation élargie dans une grande.
 - DevOps n'est ni un poste, ni un outil, ni la seule CI/CD.
 
-La suite : [Mener une transformation DevOps](https://byte-layers.com/fr/bits/devops-transformation).
+Pour aller plus loin : [Mener une transformation DevOps](https://byte-layers.com/fr/bits/devops-transformation).
 
 > 📖 [Understanding DevOps, Red Hat](https://www.redhat.com/en/topics/devops) · [What is DevOps?, AWS](https://aws.amazon.com/devops/what-is-devops/) · [Livre blanc Culture DevOps, vol. 1, OCTO](https://publication.octo.com/fr/telechargement-livre-blanc-culture-devops-vol-1) · [À la découverte du DevOps, bande dessinée, OCTO](https://publication.octo.com/fr/telechargement-livre-blanc-decouverte-devops)
 
