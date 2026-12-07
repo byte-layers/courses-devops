@@ -128,7 +128,7 @@ Ansible connaît les deux modes : lancé par un pipeline, il pousse ; avec `ansi
 - L'**infrastructure as code** décrit l'infrastructure dans des fichiers versionnés : Terraform la **crée** (provisionnement), Ansible la **configure**, serveurs et équipements réseau.
 - **GitOps** fait du dépôt la référence : en **push**, le pipeline déploie ; en **pull**, au sens strict d'OpenGitOps, un agent tire l'état voulu et corrige les écarts.
 
-La suite du parcours : l'architecture de GitLab et de ses runners.
+La suite du parcours : [Les briques d'une instance GitLab](https://byte-layers.com/fr/bits/gitlab-architecture), l'architecture de GitLab et de ses runners.
 
 > 📖 [DORA, les indicateurs de livraison](https://dora.dev/guides/dora-metrics/) · [Les principes OpenGitOps](https://opengitops.dev/) · [Terraform](https://developer.hashicorp.com/terraform/intro) · [Ansible](https://docs.ansible.com/ansible/latest/getting_started/introduction.html) · [Argo CD](https://argo-cd.readthedocs.io/) · [Flux](https://fluxcd.io/flux/)
 

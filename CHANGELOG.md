@@ -2,6 +2,10 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## beyond-ci-cd v2 — 2026-12-07
+
+- « La suite du parcours » renvoie au bit `gitlab-architecture`, publié le même jour (courses-git).
+
 ## devops-culture, devops-transformation, ci-cd-tools-landscape, beyond-ci-cd v1 ; stacks/devops-intro v1 — 2026-12-07
 
 Étapes 1 et 2 du parcours GitOps J1 (source : tableau blanc du J1 de gitops-lab-2606 ; analyse et contrats dans
